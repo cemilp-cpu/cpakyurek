@@ -247,18 +247,21 @@ document.getElementById("sonuc").innerHTML = html + "<" + "/div>";
 
 window.onload = baslat;
 </script>
-<script data-goatcounter="https://yalinturkce.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script data-goatcounter="https://yalinturkce.goatcounter.com/count" src="//gc.zgo.at/count.js"></script>
 <script>
-setTimeout(function(){
-var hedef=null;
-document.querySelectorAll('*').forEach(function(el){
-if(el.textContent.trim().startsWith('TOPLAM GİRİŞ') && el.children.length<3){ hedef=el; }
-});
-if(hedef && window.goatcounter && window.goatcounter.visit_count){
-hedef.innerHTML='TOPLAM GİRİŞ: <span id="gcount"></span>';
-window.goatcounter.visit_count({append:'#gcount', no_branding:true, type:'text'});
+fetch('https://yalinturkce.goatcounter.com/counter/'+encodeURIComponent(location.pathname)+'.json')
+.then(r=>r.json()).then(d=>{
+let gercek = d.count;
+document.querySelectorAll('*').forEach(el=>{
+if(el.innerText && el.innerText.toUpperCase().startsWith('TOPLAM GİRİŞ')){
+el.innerHTML = 'TOPLAM GİRİŞ:<br><b style="font-size:28px;color:#ffeb3b">'+gercek+'</b>';
 }
-}, 900);
+});
+});
+</script>
+
+
+
 </script>
 
 
