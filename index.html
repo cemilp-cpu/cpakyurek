@@ -249,13 +249,18 @@ window.onload = baslat;
 </script>
 <script data-goatcounter="https://yalinturkce.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script>
-var t = setInterval(function() {
-if (window.goatcounter && window.goatcounter.visit_count) {
-clearInterval(t)
-window.goatcounter.visit_count({append: 'body', no_branding: true})
+setTimeout(function(){
+var hedef=null;
+document.querySelectorAll('*').forEach(function(el){
+if(el.textContent.trim().startsWith('TOPLAM GİRİŞ') && el.children.length<3){ hedef=el; }
+});
+if(hedef && window.goatcounter && window.goatcounter.visit_count){
+hedef.innerHTML='TOPLAM GİRİŞ: <span id="gcount"></span>';
+window.goatcounter.visit_count({append:'#gcount', no_branding:true, type:'text'});
 }
-}, 100)
+}, 900);
 </script>
+
 
 
 
