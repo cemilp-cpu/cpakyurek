@@ -1,4 +1,4 @@
-const SOZLUK = [{ A: "@", B: "iyi a" },
+const sozluk = [{ A: "@", B: "iyi a" },
 { A: "ab", B: "su" },
 { A: "abdal", B: "varsıllığı önemsemez" },
 { A: "ability", B: "yapabilirlik" },
