@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>YABANCI KÖKENLİ SÖZCÜKLERE, YALIN TÜRKÇE SÖZCÜKLER</title>
-<script defer src="https://umami.is" data-website-id="215f6c6e-ac5f-4ca7-b82b-5b41294e9822"></script>
 <style>
 body { background: #dcdcdc; font-family: Arial, sans-serif; display: flex; justify-content: center; align-items: flex-start; min-height: 100vh; margin: 0; padding: 3px; box-sizing: border-box; }
 .kutu { width: 100%; max-width: 940px; margin: 0 auto; border: 3px solid #000; border-radius: 6px; background: #fff; display: flex; flex-direction: column; overflow: hidden; }
@@ -13,10 +12,12 @@ body { background: #dcdcdc; font-family: Arial, sans-serif; display: flex; justi
 .k3-sol-yazi { flex: 15; padding: 6px 8px; font-weight: 900; font-size: 20px; text-align: center; display: flex; align-items: center; justify-content: center; color: #000; }
 .k3-sag-siyah { flex: 11; background: #222; color: #fff; border-left: 2px solid #000; padding: 4px 6px; text-align: center; font-weight: 900; font-size: 13px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
 .k3-sag-siyah span { color: #ffcc00; font-size: 20px; font-weight: 900; margin-top: 1px; text-transform: uppercase; }
-.sayaclar { display: flex; background: #222; color: #fff; font-size: 14px; font-weight: 900; text-transform: uppercase; border-bottom: 2px solid #000; }
-.sayaclar div { flex: 1; text-align: center; padding: 6px 2px; border-right: 2px solid #555; line-height: 1.15; box-sizing: border-box; }
-.sayaclar div:last-child { border-right: none; }
-.sayaclar span { color: #ffffff; font-size: 34px; display: block; font-weight: 900; margin-top: 2px; letter-spacing: 0.5px; }
+.sayaclar { display: flex; background: #222; color: #fff; font-size: 13px; font-weight: 900; text-transform: uppercase; border-bottom: 2px solid #000; }
+.sayaclar > div { flex: 1; text-align: center; padding: 6px 2px; border-right: 2px solid #555; line-height: 1.15; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; align-items: center; }
+.sayaclar > div:last-child { border-right: none; }
+.sayaclar span.sayi { color: #ffffff; font-size: 32px; display: block; font-weight: 900; margin-top: 2px; letter-spacing: 0.5px; }
+.gercek-link { color: #ffcc00; font-size: 12px; font-weight: 900; text-decoration: none; margin-top: 2px; display: inline-block; }
+.gercek-link:hover { text-decoration: underline; }
 .yuruyen-satir { display: flex; background: #111; border-bottom: 2px solid #000; align-items: stretch; }
 .yuruyen-alan { flex: 1; color: #ffeb38; padding: 6px 0; font-size: 19px; font-weight: 900; overflow: hidden; white-space: nowrap; position: relative; }
 .yuruyen-metin { display: inline-block; padding-left: 100%; animation: kaydir 26s linear infinite; }
@@ -38,182 +39,230 @@ input { width: 100%; padding: 8px 10px; font-size: 24px; font-weight: 900; borde
 .abece-tusu { display: inline-block; width: 28px; height: 30px; line-height: 30px; margin: 1.5px; background: #222; color: #fff; font-weight: 900; font-size: 16px; border-radius: 4px; cursor: pointer; }
 .abece-tusu:hover { background: #ffcc00; color: #000; }
 .alt { background: #ffcc00; padding: 6px 8px; text-align: center; font-size: 15px; font-weight: 900; border-top: 2px solid #000; line-height: 1.3; color: #000; }
+
+/* iPhone 11 (390px-414px) ve dar ekran uyumu */
+@media (max-width: 480px) {
+  .k1, .k2 { font-size: 14px; padding: 5px 6px; }
+  .k3-sol-yazi { font-size: 15px; padding: 4px 6px; }
+  .k3-sag-siyah { font-size: 11px; padding: 4px; }
+  .k3-sag-siyah span { font-size: 15px; }
+  .sayaclar { font-size: 10px; }
+  .sayaclar > div { padding: 5px 1px; border-right-width: 1px; }
+  .sayaclar span.sayi { font-size: 21px; }
+  .gercek-link { font-size: 10px; }
+  .yuruyen-alan { font-size: 15px; }
+  .hiz-btn { padding: 3px 4px; font-size: 10px; }
+  input { font-size: 20px; padding: 7px 8px; }
+  .btns button { font-size: 13px; padding: 8px 2px; }
+  #sonuc { font-size: 17px; }
+  .abece-tusu { width: 24px; height: 27px; line-height: 27px; font-size: 14px; margin: 1px; }
+}
 </style>
 <script data-goatcounter="https://yalinturkce.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
-</head>
 <body>
 <div class="kutu">
-<div class="k1">YABANCI KÖKENLİ SÖZCÜKLERE, YALIN TÜRKÇE SÖZCÜKLER ÖNERİLMEKTEDİR.</div>
-<div class="k2">HER YABANCI SÖZCÜĞE KARŞILIK YALIN TÜRKÇE KARŞILIK SÖZCÜK VARDIR .......... 29 EKİM 2026</div>
-<div class="k3-satir">
-<div class="k3-sol-yazi">Bu bir sözlük değil. SÖZCÜKLÜKTÜR.</div>
-<div class="k3-sag-siyah">EN ÇOK SORULAN<br><span id="sayacEnCok">YALIN</span></div>
-</div>
-<div class="sayaclar">
-<div>TOPLAM SÖZCÜK<br><span id="toplam" style="color:#ffcc00;">0</span></div>
-<div>BU AYGITTA KİŞİ<br><span id="sayacKisi">0</span></div>
-<div>TOPLAM GİRİŞ<br><span id="sayacGiris">0</span></div>
-<div>TOPLAM ARAMA<br><span id="sayacArama">0</span></div>
-<div>GERÇEK KİŞİ<br><a href="https://yalinturkce.goatcounter.com" target="_blank" style="color:#ffcc00;">GÖR → 2</a></div>
-
-</div>
-<div class="yuruyen-satir">
-<div class="yuruyen-alan" title="Durdurmak için üzerine gelin">
-<div class="yuruyen-metin" id="yuruyenYazi">GÜNÜN ANIMSATICILARI YÜKLENİYOR...</div>
-</div>
-<div class="hiz-kutusu">
-<button type="button" class="hiz-btn" id="btn-YAVAS" onclick="hizAyarla('YAVAS')">YAVAŞ</button>
-<button type="button" class="hiz-btn" id="btn-ORTA" onclick="hizAyarla('ORTA')">ORTA</button>
-<button type="button" class="hiz-btn" id="btn-HIZLI" onclick="hizAyarla('HIZLI')">HIZLI</button>
-</div>
-</div>
-<div class="ic">
-<input type="text" id="ara" placeholder="ATOM VEYA ÖGECİK" oninput="this.value=this.value.toLocaleUpperCase('tr-TR')" onkeydown="if(event.key==='Enter'){event.preventDefault();bul();}">
-<div class="btns">
-<button class="bul" onclick="bul()">BUL</button>
-<button class="baska" onclick="baska()">BAŞKA SÖZCÜK SOR</button>
-<button class="sil" onclick="sil()">SİL</button>
-<button class="oneri" onclick="oner()">ÖNERİ</button>
-</div>
-<div id="sonuc"></div>
-<div class="abece-kutusu">
-<span class="abece-baslik">BULDURUCU ABECESİ İLE DÖKÜM ALIN:</span>
-<div id="harfler"></div>
-</div>
-</div>
-<div class="alt">★ Cemil Pakyürek (1968-1973 İTÜ-E.E.) • cemilp@gmail.com • 0532.3719749<br>SAĞLIK DİLEKLERİM VE SAYGILARIMLA</div>
+  <div class="k1">YABANCI KÖKENLİ SÖZCÜKLERE, YALIN TÜRKÇE SÖZCÜKLER ÖNERİLMEKTEDİR.</div>
+  <div class="k2">HER YABANCI SÖZCÜĞE KARŞILIK YALIN TÜRKÇE KARŞILIK SÖZCÜK VARDIR .......... 29 EKİM 2026</div>
+  <div class="k3-satir">
+    <div class="k3-sol-yazi">Bu bir sözlük değil. SÖZCÜKLÜKTÜR.</div>
+    <div class="k3-sag-siyah">EN ÇOK SORULAN<br><span id="sayacEnCok">YALIN</span></div>
+  </div>
+  <div class="sayaclar">
+    <div>TOPLAM SÖZCÜK<span class="sayi" id="toplam" style="color:#ffcc00;">0</span></div>
+    <div>BU AYGITTA KİŞİ<span class="sayi" id="sayacKisi">1</span></div>
+    <div>TOPLAM GİRİŞ<span class="sayi" id="sayacGiris">0</span></div>
+    <div>TOPLAM ARAMA<span class="sayi" id="sayacArama">0</span></div>
+    <div>
+      GERÇEK KİŞİ
+      <span class="sayi" id="sayacGercekKisi" style="color:#ffcc00;">—</span>
+      <a class="gercek-link" href="https://yalinturkce.goatcounter.com" target="_blank" rel="noopener">GÖR →</a>
+    </div>
+  </div>
+  <div class="yuruyen-satir">
+    <div class="yuruyen-alan" title="Durdurmak için üzerine gelin">
+      <div class="yuruyen-metin" id="yuruyenYazi">GÜNÜN ANIMSATICILARI YÜKLENİYOR...</div>
+    </div>
+    <div class="hiz-kutusu">
+      <button type="button" class="hiz-btn" id="btn-YAVAS" onclick="hizAyarla('YAVAS')">YAVAŞ</button>
+      <button type="button" class="hiz-btn" id="btn-ORTA" onclick="hizAyarla('ORTA')">ORTA</button>
+      <button type="button" class="hiz-btn" id="btn-HIZLI" onclick="hizAyarla('HIZLI')">HIZLI</button>
+    </div>
+  </div>
+  <div class="ic">
+    <input type="text" id="ara" placeholder="ATOM VEYA ÖGECİK" oninput="this.value=this.value.toLocaleUpperCase('tr-TR')" onkeydown="if(event.key==='Enter'){event.preventDefault();bul();}">
+    <div class="btns">
+      <button class="bul" onclick="bul()">BUL</button>
+      <button class="baska" onclick="baska()">BAŞKA SÖZCÜK SOR</button>
+      <button class="sil" onclick="sil()">SİL</button>
+      <button class="oneri" onclick="oner()">ÖNERİ</button>
+    </div>
+    <div id="sonuc"></div>
+    <div class="abece-kutusu">
+      <span class="abece-baslik">BULDURUCU ABECESİ İLE DÖKÜM ALIN:</span>
+      <div id="harfler"></div>
+    </div>
+  </div>
+  <div class="alt">★ Cemil Pakyürek (1968-1973 İTÜ-E.E.) • cemilp@gmail.com • 0532.3719749<br>SAĞLIK DİLEKLERİM VE SAYGILARIMLA</div>
 </div>
 
 <script src="sozluk.js"></script>
 <script>
-
-
 var VARSAYILAN_HIZ = "ORTA";
 var HIZ_SURELERI = { YAVAS: 42, ORTA: 26, HIZLI: 14 };
 
 function duzenle(k){ return k.toLocaleLowerCase('tr-TR').trim(); }
 
 function baslat(){
-if(typeof sozluk === 'undefined') {
-document.getElementById("sonuc").innerHTML = "<span style='color:#b30000;'>sozluk.js yüklenemedi veya yazım hatası var.<" + "/span>";
-return;
-}
-document.getElementById("toplam").innerText = sozluk.length;
-document.getElementById("ara").focus();
-hizAyarla(localStorage.getItem("s_yuruyen_hiz") || VARSAYILAN_HIZ);
-gunlukYuruyenYazi();
-abeceOlustur();
-abeceDokum();
-gelismisSayacMotoru();
+  if(typeof sozluk === 'undefined') {
+    document.getElementById("sonuc").innerHTML = "<span style='color:#b30000;'>sozluk.js yüklenemedi veya yazım hatası var.<" + "/span>";
+    return;
+  }
+  document.getElementById("toplam").innerText = sozluk.length;
+  document.getElementById("ara").focus();
+  hizAyarla(localStorage.getItem("s_yuruyen_hiz") || VARSAYILAN_HIZ);
+  gunlukYuruyenYazi();
+  abeceOlustur();
+  abeceDokum();
+  gelismisSayacMotoru();
+  gercekSayaclariGetir();
 }
 
 function hizAyarla(seviye) {
-if (!HIZ_SURELERI[seviye]) seviye = VARSAYILAN_HIZ;
-localStorage.setItem("s_yuruyen_hiz", seviye);
-var metin = document.getElementById("yuruyenYazi");
-if (metin) metin.style.animationDuration = HIZ_SURELERI[seviye] + "s";
-["YAVAS", "ORTA", "HIZLI"].forEach(function(b) {
-var btn = document.getElementById("btn-" + b);
-if (btn) btn.classList.toggle("aktif", b === seviye);
-});
+  if (!HIZ_SURELERI[seviye]) seviye = VARSAYILAN_HIZ;
+  localStorage.setItem("s_yuruyen_hiz", seviye);
+  var metin = document.getElementById("yuruyenYazi");
+  if (metin) metin.style.animationDuration = HIZ_SURELERI[seviye] + "s";
+  ["YAVAS", "ORTA", "HIZLI"].forEach(function(b) {
+    var btn = document.getElementById("btn-" + b);
+    if (btn) btn.classList.toggle("aktif", b === seviye);
+  });
 }
 
 function gunlukYuruyenYazi() {
-var alan = document.getElementById("yuruyenYazi");
-if (!alan || sozluk.length === 0) return;
-var bugun = new Date();
-var tohum = bugun.getFullYear() * 10000 + (bugun.getMonth() + 1) * 100 + bugun.getDate();
-function rastgele(s) { var x = Math.sin(s) * 10000; return x - Math.floor(x); }
-var kopya = sozluk.slice();
-for (var i = kopya.length - 1; i > 0; i--) {
-var j = Math.floor(rastgele(tohum + i) * (i + 1));
-var t = kopya[i]; kopya[i] = kopya[j]; kopya[j] = t;
-}
-var parcalar = kopya.slice(0, Math.min(5, kopya.length)).map(function(x) {
-return "★ Dışarılısı: " + x.A.toLocaleUpperCase('tr-TR') + " ➔ Yalın Türkçesi: " + x.B.toLocaleUpperCase('tr-TR');
-});
-alan.innerText = "GÜNÜN 5 ANIMSATICISI: " + parcalar.join(" | ");
+  var alan = document.getElementById("yuruyenYazi");
+  if (!alan || sozluk.length === 0) return;
+  var bugun = new Date();
+  var tohum = bugun.getFullYear() * 10000 + (bugun.getMonth() + 1) * 100 + bugun.getDate();
+  function rastgele(s) { var x = Math.sin(s) * 10000; return x - Math.floor(x); }
+  var kopya = sozluk.slice();
+  for (var i = kopya.length - 1; i > 0; i--) {
+    var j = Math.floor(rastgele(tohum + i) * (i + 1));
+    var t = kopya[i]; kopya[i] = kopya[j]; kopya[j] = t;
+  }
+  var parcalar = kopya.slice(0, Math.min(5, kopya.length)).map(function(x) {
+    return "★ Dışarılısı: " + x.A.toLocaleUpperCase('tr-TR') + " ➔ Yalın Türkçesi: " + x.B.toLocaleUpperCase('tr-TR');
+  });
+  alan.innerText = "GÜNÜN 5 ANIMSATICISI: " + parcalar.join(" | ");
 }
 
 function gelismisSayacMotoru() {
-var yerelKisi = parseInt(localStorage.getItem("s_toplam_kisi")) || 1;
-var yerelGiris = (parseInt(localStorage.getItem("s_toplam_giris")) || 0) + 1;
-var yerelArama = parseInt(localStorage.getItem("s_toplam_arama")) || 0;
-localStorage.setItem("s_toplam_giris", yerelGiris);
-document.getElementById("sayacKisi").innerText = yerelKisi;
-document.getElementById("sayacGiris").innerText = yerelGiris;
-document.getElementById("sayacArama").innerText = yerelArama;
-enCokArananiYazdir();
+  if (!localStorage.getItem("s_aygit_kimlik")) {
+    localStorage.setItem("s_aygit_kimlik", "kisi_" + Date.now());
+  }
+  var yerelKisi = 1;
+  var yerelGiris = (parseInt(localStorage.getItem("s_toplam_giris"), 10) || 0) + 1;
+  var yerelArama = parseInt(localStorage.getItem("s_toplam_arama"), 10) || 0;
+  localStorage.setItem("s_toplam_giris", yerelGiris);
+
+  document.getElementById("sayacKisi").innerText = yerelKisi;
+  document.getElementById("sayacGiris").innerText = yerelGiris;
+  document.getElementById("sayacArama").innerText = yerelArama;
+  enCokArananiYazdir();
+}
+
+function gercekSayaclariGetir() {
+  if (location.protocol === "file:") return;
+  var yol = encodeURIComponent(location.pathname || "/");
+  fetch("https://yalinturkce.goatcounter.com/counter/" + yol + ".json")
+    .then(function(r) {
+      if (!r.ok) throw new Error("Yanıt yok");
+      return r.json();
+    })
+    .then(function(d) {
+      var sayi = (d && d.count) ? String(d.count).replace(/\s+/g, "") : "—";
+      var tekil = (d && d.count_unique) ? String(d.count_unique).replace(/\s+/g, "") : sayi;
+      if (sayi && sayi !== "—") {
+        document.getElementById("sayacGiris").innerText = sayi;
+      }
+      document.getElementById("sayacGercekKisi").innerText = tekil || "—";
+    })
+    .catch(function() {
+      document.getElementById("sayacGercekKisi").innerText = "—";
+    });
 }
 
 function oneriFormuAc(aranan) {
-var kel = (aranan || "").trim().toLocaleUpperCase('tr-TR');
-document.getElementById("sonuc").innerHTML =
-"<div style='background:#fff; border:2px solid #0d7a0d; border-radius:6px; padding:10px; text-align:left;'>" +
-"<div style='font-size:19px; font-weight:900; color:#0d7a0d; margin-bottom:6px; text-align:center;'>YÖNETİCİYE SÖZCÜK BİLDİR / ÖNER<" + "/div>" +
-"<label style='font-size:15px; font-weight:900; display:block;'>Dışarılı Sözcük:<" + "/label>" +
-"<input type='text' id='oneriDisarili' value='" + kel + "' oninput='this.value=this.value.toLocaleUpperCase(\"tr-TR\")' style='width:100%; padding:6px; font-size:18px; font-weight:900; border:2px solid #333; margin-bottom:6px;'>" +
-"<label style='font-size:15px; font-weight:900; display:block;'>Yalın Türkçe Öneriniz:<" + "/label>" +
-"<input type='text' id='oneriYalin' placeholder='ÖNERİNİZİ YAZIN' oninput='this.value=this.value.toLocaleUpperCase(\"tr-TR\")' style='width:100%; padding:6px; font-size:18px; font-weight:900; border:2px solid #333; margin-bottom:6px;'>" +
-"<label style='font-size:15px; font-weight:900; display:block;'>Adınız / Notunuz:<" + "/label>" +
-"<input type='text' id='oneriNot' placeholder='ADINIZ VE NOTUNUZ' style='width:100%; padding:6px; font-size:16px; font-weight:bold; border:2px solid #333; margin-bottom:8px;'>" +
-"<div style='display:flex; gap:6px;'>" +
-"<button type='button' onclick='oneriGonder(\"gmail\")' style='flex:2; padding:9px; background:#0d7a0d; color:#fff; font-size:16px; font-weight:900; border:none; border-radius:4px; cursor:pointer;'>GMAİL İLE GÖNDER<" + "/button>" +
-"<button type='button' onclick='oneriGonder(\"kopyala\")' style='flex:2; padding:9px; background:#222; color:#ffcc00; font-size:16px; font-weight:900; border:none; border-radius:4px; cursor:pointer;'>METNİ KOPYALA<" + "/button>" +
-"<button type='button' onclick='abeceDokum()' style='flex:1; padding:9px; background:#b30000; color:#fff; font-size:16px; font-weight:900; border:none; border-radius:4px; cursor:pointer;'>İPTAL<" + "/button>" +
-"<" + "/div><div id='oneriDurum' style='margin-top:6px; font-size:15px; font-weight:900; color:#0d7a0d; text-align:center;'><" + "/div><" + "/div>";
+  var kel = (aranan || "").trim().toLocaleUpperCase('tr-TR');
+  document.getElementById("sonuc").innerHTML =
+    "<div style='background:#fff; border:2px solid #0d7a0d; border-radius:6px; padding:10px; text-align:left;'>" +
+    "<div style='font-size:19px; font-weight:900; color:#0d7a0d; margin-bottom:6px; text-align:center;'>YÖNETİCİYE SÖZCÜK BİLDİR / ÖNER<" + "/div>" +
+    "<label style='font-size:15px; font-weight:900; display:block;'>Dışarılı Sözcük:<" + "/label>" +
+    "<input type='text' id='oneriDisarili' value='" + kel + "' oninput='this.value=this.value.toLocaleUpperCase(\"tr-TR\")' style='width:100%; padding:6px; font-size:18px; font-weight:900; border:2px solid #333; margin-bottom:6px;'>" +
+    "<label style='font-size:15px; font-weight:900; display:block;'>Yalın Türkçe Öneriniz:<" + "/label>" +
+    "<input type='text' id='oneriYalin' placeholder='ÖNERİNİZİ YAZIN' oninput='this.value=this.value.toLocaleUpperCase(\"tr-TR\")' style='width:100%; padding:6px; font-size:18px; font-weight:900; border:2px solid #333; margin-bottom:6px;'>" +
+    "<label style='font-size:15px; font-weight:900; display:block;'>Adınız / Notunuz:<" + "/label>" +
+    "<input type='text' id='oneriNot' placeholder='ADINIZ VE NOTUNUZ' style='width:100%; padding:6px; font-size:16px; font-weight:bold; border:2px solid #333; margin-bottom:8px;'>" +
+    "<div style='display:flex; gap:6px;'>" +
+    "<button type='button' onclick='oneriGonder(\"gmail\")' style='flex:2; padding:9px; background:#0d7a0d; color:#fff; font-size:16px; font-weight:900; border:none; border-radius:4px; cursor:pointer;'>GMAİL İLE GÖNDER<" + "/button>" +
+    "<button type='button' onclick='oneriGonder(\"kopyala\")' style='flex:2; padding:9px; background:#222; color:#ffcc00; font-size:16px; font-weight:900; border:none; border-radius:4px; cursor:pointer;'>METNİ KOPYALA<" + "/button>" +
+    "<button type='button' onclick='abeceDokum()' style='flex:1; padding:9px; background:#b30000; color:#fff; font-size:16px; font-weight:900; border:none; border-radius:4px; cursor:pointer;'>İPTAL<" + "/button>" +
+    "<" + "/div><div id='oneriDurum' style='margin-top:6px; font-size:15px; font-weight:900; color:#0d7a0d; text-align:center;'><" + "/div><" + "/div>";
 }
 
 function oneriGonder(yontem) {
-var d = document.getElementById("oneriDisarili").value.trim().toLocaleUpperCase('tr-TR');
-var y = document.getElementById("oneriYalin").value.trim().toLocaleUpperCase('tr-TR');
-var n = document.getElementById("oneriNot").value.trim();
-if (!d && !y) { document.getElementById("oneriDurum").innerHTML = "<span style='color:#b30000;'>Lütfen en az bir sözcük yazınız.<" + "/span>"; return; }
-var konu = "Sözcüklük Öneri: " + (d || y);
-var govde = "Sayın Cemil Pakyürek,\n\nDışarılı Sözcük: " + (d || "-") + "\nYalın Türkçe Önerisi: " + (y || "-") + "\nGönderen: " + (n || "-");
-if (yontem === "gmail") {
-window.open("https://google.com" + encodeURIComponent(konu) + "&body=" + encodeURIComponent(govde), "_blank");
-document.getElementById("oneriDurum").innerText = "Gmail sekmesi açıldı.";
-} else {
-if (navigator.clipboard) navigator.clipboard.writeText("Alıcı: cemilp@gmail.com\nKonu: " + konu + "\n\n" + govde);
-document.getElementById("oneriDurum").innerText = "Metin kopyalandı! E-posta veya WhatsApp ile gönderebilirsiniz.";
-}
+  var d = document.getElementById("oneriDisarili").value.trim().toLocaleUpperCase('tr-TR');
+  var y = document.getElementById("oneriYalin").value.trim().toLocaleUpperCase('tr-TR');
+  var n = document.getElementById("oneriNot").value.trim();
+  if (!d && !y) { document.getElementById("oneriDurum").innerHTML = "<span style='color:#b30000;'>Lütfen en az bir sözcük yazınız.<" + "/span>"; return; }
+  var konu = "Sözcüklük Öneri: " + (d || y);
+  var govde = "Sayın Cemil Pakyürek,\n\nDışarılı Sözcük: " + (d || "-") + "\nYalın Türkçe Önerisi: " + (y || "-") + "\nGönderen: " + (n || "-");
+  if (yontem === "gmail") {
+    window.open("https://mail.google.com/mail/?view=cm&fs=1&to=cemilp@gmail.com&su=" + encodeURIComponent(konu) + "&body=" + encodeURIComponent(govde), "_blank");
+    document.getElementById("oneriDurum").innerText = "Gmail sekmesi açıldı.";
+  } else {
+    if (navigator.clipboard) navigator.clipboard.writeText("Alıcı: cemilp@gmail.com\nKonu: " + konu + "\n\n" + govde);
+    document.getElementById("oneriDurum").innerText = "Metin kopyalandı! E-posta veya WhatsApp ile gönderebilirsiniz.";
+  }
 }
 
 function bul(){
-var araKutusu = document.getElementById("ara");
-var aranan = araKutusu.value.trim().toLocaleUpperCase('tr-TR');
-if(aranan === "") { abeceDokum(); return; }
-var yerelArama = (parseInt(localStorage.getItem("s_toplam_arama")) || 0) + 1;
-localStorage.setItem("s_toplam_arama", yerelArama);
-document.getElementById("sayacArama").innerText = yerelArama;
-var gecmis = JSON.parse(localStorage.getItem("s_arama_gecmisi")) || {};
-gecmis[aranan] = (gecmis[aranan] || 0) + 1;
-localStorage.setItem("s_arama_gecmisi", JSON.stringify(gecmis));
-enCokArananiYazdir();
+  var araKutusu = document.getElementById("ara");
+  var aranan = araKutusu.value.trim().toLocaleUpperCase('tr-TR');
+  if(aranan === "") { abeceDokum(); return; }
+  var yerelArama = (parseInt(localStorage.getItem("s_toplam_arama"), 10) || 0) + 1;
+  localStorage.setItem("s_toplam_arama", yerelArama);
+  document.getElementById("sayacArama").innerText = yerelArama;
+  var gecmis = JSON.parse(localStorage.getItem("s_arama_gecmisi")) || {};
+  gecmis[aranan] = (gecmis[aranan] || 0) + 1;
+  localStorage.setItem("s_arama_gecmisi", JSON.stringify(gecmis));
+  enCokArananiYazdir();
 
-var g = duzenle(aranan);
-var eslesenler = sozluk.filter(function(item) { return duzenle(item.A) === g || duzenle(item.B) === g; });
-if(eslesenler.length > 0){
-var html = "<div style='max-height:210px; overflow-y:auto; font-size:21px; font-weight:bold; text-align:left; color:#000;'><b style='font-weight:900; color:#0d7a0d;'>BULUNAN YANITLAR (" + eslesenler.length + ");<" + "/b><ol style='margin:4px 0 0 28px; padding:0;'>";
-eslesenler.forEach(function(item) {
-var a = item.A.toLocaleUpperCase('tr-TR'), b = item.B.toLocaleUpperCase('tr-TR');
-html += duzenle(item.B) === g
-? "<li style='margin-bottom:5px;'><b style='font-weight:900;'>Yalın Türkçe:<" + "/b> " + b + ", <b style='font-weight:900;'>dışarılısı:<" + "/b> " + a + "<" + "/li>"
-: "<li style='margin-bottom:5px;'><b style='font-weight:900;'>Dışarılısı:<" + "/b> " + a + ", <b style='font-weight:900;'>yalın Türkçesi:<" + "/b> " + b + "<" + "/li>";
-});
-document.getElementById("sonuc").innerHTML = html + "<" + "/ol><" + "/div>";
-} else {
-document.getElementById("sonuc").innerHTML = "<div style='text-align:center;'><span style='color:#b30000; font-size:22px; font-weight:900;'>\"" + aranan + "\" BULUNAMADI.<" + "/span><br><button type='button' class='yonetici-btn' onclick='oneriFormuAc(\"" + aranan + "\")'>YÖNETİCİYE YÖNELT / ÖNER<" + "/button><" + "/div>";
-}
+  if (window.goatcounter && typeof window.goatcounter.count === "function") {
+    window.goatcounter.count({ path: "arama/" + aranan, title: "Arama: " + aranan, event: true });
+  }
+
+  var g = duzenle(aranan);
+  var eslesenler = sozluk.filter(function(item) { return duzenle(item.A) === g || duzenle(item.B) === g; });
+  if(eslesenler.length > 0){
+    var html = "<div style='max-height:210px; overflow-y:auto; font-size:21px; font-weight:bold; text-align:left; color:#000;'><b style='font-weight:900; color:#0d7a0d;'>BULUNAN YANITLAR (" + eslesenler.length + ");<" + "/b><ol style='margin:4px 0 0 28px; padding:0;'>";
+    eslesenler.forEach(function(item) {
+      var a = item.A.toLocaleUpperCase('tr-TR'), b = item.B.toLocaleUpperCase('tr-TR');
+      html += duzenle(item.B) === g
+        ? "<li style='margin-bottom:5px;'><b style='font-weight:900;'>Yalın Türkçe:<" + "/b> " + b + ", <b style='font-weight:900;'>dışarılısı:<" + "/b> " + a + "<" + "/li>"
+        : "<li style='margin-bottom:5px;'><b style='font-weight:900;'>Dışarılısı:<" + "/b> " + a + ", <b style='font-weight:900;'>yalın Türkçesi:<" + "/b> " + b + "<" + "/li>";
+    });
+    document.getElementById("sonuc").innerHTML = html + "<" + "/ol><" + "/div>";
+  } else {
+    document.getElementById("sonuc").innerHTML = "<div style='text-align:center;'><span style='color:#b30000; font-size:22px; font-weight:900;'>\"" + aranan + "\" BULUNAMADI.<" + "/span><br><button type='button' class='yonetici-btn' onclick='oneriFormuAc(\"" + aranan + "\")'>YÖNETİCİYE YÖNELT / ÖNER<" + "/button><" + "/div>";
+  }
 }
 
 function enCokArananiYazdir() {
-var gecmis = JSON.parse(localStorage.getItem("s_arama_gecmisi")) || {};
-var enCok = "YALIN", skor = 0;
-for (var k in gecmis) { if (gecmis[k] > skor) { skor = gecmis[k]; enCok = k; } }
-document.getElementById("sayacEnCok").innerText = skor > 0 ? enCok + " (" + skor + ")" : "YALIN";
+  var gecmis = JSON.parse(localStorage.getItem("s_arama_gecmisi")) || {};
+  var enCok = "YALIN", skor = 0;
+  for (var k in gecmis) { if (gecmis[k] > skor) { skor = gecmis[k]; enCok = k; } }
+  document.getElementById("sayacEnCok").innerText = skor > 0 ? enCok + " (" + skor + ")" : "YALIN";
 }
 
 function baska(){ document.getElementById("ara").value = ""; abeceDokum(); document.getElementById("ara").focus(); }
@@ -221,53 +270,29 @@ function sil(){ baska(); }
 function oner(){ oneriFormuAc(document.getElementById("ara").value); }
 
 function abeceOlustur(){
-var harfler = "ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ", html = "";
-for(var i = 0; i < harfler.length; i++) html += "<span class='abece-tusu' onclick='harfDokum(\"" + harfler[i] + "\")'>" + harfler[i] + "<" + "/span>";
-document.getElementById("harfler").innerHTML = html;
+  var harfler = "ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ", html = "";
+  for(var i = 0; i < harfler.length; i++) html += "<span class='abece-tusu' onclick='harfDokum(\"" + harfler[i] + "\")'>" + harfler[i] + "<" + "/span>";
+  document.getElementById("harfler").innerHTML = html;
 }
 
 function harfDokum(harf){
-var html = "<div style='max-height:210px; overflow-y:auto; font-size:19px; font-weight:bold; text-align:left; color:#000;'><b style='font-weight:900;'>" + harf + " HARFİ DÖKÜMÜ:<" + "/b><br>";
-var bulundu = false;
-sozluk.forEach(function(item) {
-if(item.A.trim().toLocaleUpperCase('tr-TR').startsWith(harf)){ html += "• <b style='font-weight:900;'>" + item.A + "<" + "/b> = " + item.B + "<br>"; bulundu = true; }
-});
-if(!bulundu) html += "<span style='color:#b30000; font-weight:900;'>Sözcük bulunamadı.<" + "/span>";
-document.getElementById("sonuc").innerHTML = html + "<" + "/div>";
+  var html = "<div style='max-height:210px; overflow-y:auto; font-size:19px; font-weight:bold; text-align:left; color:#000;'><b style='font-weight:900;'>" + harf + " HARFİ DÖKÜMÜ:<" + "/b><br>";
+  var bulundu = false;
+  sozluk.forEach(function(item) {
+    if(item.A.trim().toLocaleUpperCase('tr-TR').startsWith(harf)){ html += "• <b style='font-weight:900;'>" + item.A + "<" + "/b> = " + item.B + "<br>"; bulundu = true; }
+  });
+  if(!bulundu) html += "<span style='color:#b30000; font-weight:900;'>Sözcük bulunamadı.<" + "/span>";
+  document.getElementById("sonuc").innerHTML = html + "<" + "/div>";
 }
 
 function abeceDokum(){
-var sirali = sozluk.slice().sort(function(x, y) { return x.A.localeCompare(y.A, 'tr'); });
-var html = "<div style='max-height:210px; overflow-y:auto; font-size:19px; font-weight:bold; text-align:left; color:#000;'><b style='font-weight:900;'>TÜM SÖZCÜKLÜK (ABECESEL):<" + "/b><br>";
-sirali.forEach(function(item) { html += "• <b style='font-weight:900;'>" + item.A + "<" + "/b> = " + item.B + "<br>"; });
-document.getElementById("sonuc").innerHTML = html + "<" + "/div>";
+  var sirali = sozluk.slice().sort(function(x, y) { return x.A.localeCompare(y.A, 'tr'); });
+  var html = "<div style='max-height:210px; overflow-y:auto; font-size:19px; font-weight:bold; text-align:left; color:#000;'><b style='font-weight:900;'>TÜM SÖZCÜKLÜK (ABECESEL):<" + "/b><br>";
+  sirali.forEach(function(item) { html += "• <b style='font-weight:900;'>" + item.A + "<" + "/b> = " + item.B + "<br>"; });
+  document.getElementById("sonuc").innerHTML = html + "<" + "/div>";
 }
-
-
 
 window.onload = baslat;
 </script>
-<script data-goatcounter="https://yalinturkce.goatcounter.com/count" src="//gc.zgo.at/count.js"></script>
-<script>
-fetch('https://yalinturkce.goatcounter.com/counter/'+encodeURIComponent(location.pathname)+'.json')
-.then(r=>r.json()).then(d=>{
-let gercek = d.count;
-document.querySelectorAll('*').forEach(el=>{
-if(el.innerText && el.innerText.toUpperCase().startsWith('TOPLAM GİRİŞ')){
-el.innerHTML = 'TOPLAM GİRİŞ:<br><b style="font-size:28px;color:#ffeb3b">'+gercek+'</b>';
-}
-});
-});
-</script>
-
-
-
-</script>
-
-
-
-
 </body>
-</html>	
-
-	
+</html>
