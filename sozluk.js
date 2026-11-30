@@ -5419,7 +5419,7 @@
 { A: "zone", B: "bölge" },
 { A: "zoom in", B: "yakınlaşma" },
 { A: "zoom out", B: "uzaklaşma" },
-{ A: "zoom", B: "yakınlaşma" },
+{ A: "zoom", B: "yakınlaşma" }
 
 ];
 
