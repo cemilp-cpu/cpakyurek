@@ -58,7 +58,8 @@ input{width:100%;padding:8px 10px;font-size:24px;font-weight:900;border:2px soli
 <div>BU AYGITTA KİŞİ<span class="sayi" id="sayacKisi">1</span></div>
 <div>TOPLAM GİRİŞ<span class="sayi" id="sayacGiris">0</span></div>
 <div>TOPLAM ARAMA<span class="sayi" id="sayacArama">0</span></div>
-<div>GERÇEK KİŞİ<span class="sayi" id="sayacGercekKisi" style="color:#ffcc00;">—</span><a class="gercek-link" href="https://goatcounter.com" target="_blank" rel="noopener">GÖR →</a></div>
+<div>GERÇEK KİŞİ<span class="sayi" id="sayacGercekKisi" data-goatcounter-visit="TOTAL" style="color:#ffcc00;">—</span><a class="gercek-link" href="https://goatcounter.com" target="_blank" rel="noopener">GÖR →</a></div>
+
 </div>
 <div class="yuruyen-satir">
 <div class="yuruyen-alan" title="Durdurmak için üzerine gelin"><div class="yuruyen-metin" id="yuruyenYazi">GÜNÜN ANIMSATICILARI YÜKLENİYOR...</div></div>
@@ -185,12 +186,12 @@ document.getElementById("sayacEnCok").innerText=enCokKelime;
 }
 }
 function gercekSayaclariGetir(){
-var yol=location.pathname.replace(/\/$/,"")||"/";
-fetch("https://yalinturkce.goatcounter.com"+encodeURIComponent(yol)+".json")
+fetch("https://yalinturkce.goatcounter.com/counter/TOTAL.json")
 .then(function(r){return r.ok?r.json():null})
 .then(function(d){if(d&&d.count)document.getElementById("sayacGercekKisi").innerText=d.count})
 .catch(function(){});
 }
+
 
 window.addEventListener("DOMContentLoaded",baslat);
 </script>
