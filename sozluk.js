@@ -4764,7 +4764,7 @@ const sozluk = [
 { "A": "ctrl yukarı ok", "B": "1. sıraya" },
 { "A": "ctrl f sözcük yaz", "B": "sözcüge git" },
 { "A": "ad kutusu satır sayısı", "B": "yazılı satır no dasınız" },
-{ "A": "veri sayfa sırala ", "B": "a dan z ye sıralama" },
+{ "A": "veri sayfa sırala ", "B": "a dan z ye sıralama" }
 
 
  
