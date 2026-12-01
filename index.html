@@ -185,11 +185,13 @@ document.getElementById("sayacEnCok").innerText=enCokKelime;
 }
 }
 function gercekSayaclariGetir(){
-fetch("https://goatcounter.com"+encodeURIComponent(location.pathname)+".json")
+var yol=location.pathname.replace(/\/$/,"")||"/";
+fetch("https://goatcounter.com"+encodeURIComponent(yol)+".json")
 .then(function(r){return r.ok?r.json():null})
 .then(function(d){if(d&&d.count)document.getElementById("sayacGercekKisi").innerText=d.count})
 .catch(function(){});
 }
+
 window.addEventListener("DOMContentLoaded",baslat);
 </script>
 </body>
