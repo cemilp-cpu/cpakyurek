@@ -1,4 +1,4 @@
-consst sozluk = [
+const sozluk = [
 { "A": "accupied", "B": "boş değil" },
 { "A": "add rule", "B": "kural ekle" },
 { "A": "advanced options", "B": "gelişmiş seçenekler" },
