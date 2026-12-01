@@ -51,7 +51,7 @@ const sozluk = [
 { "A": "jealous", "B": "kıskanç" },
 { "A": "kompact mod", "B": "daraltılmış görünüm" },
 { "A": "lock", "B": "kilitlemek" },
-{ "A": "lower", "B": "alt" }
+{ "A": "lower", "B": "alt" },
 { "A": "margin", "B": "kenar çizgi le komşu kutular arası boşluk" },
 { "A": "memnun", "B": "sevinmiş" },
 { "A": "meşgul ", "B": "boş değil" },
