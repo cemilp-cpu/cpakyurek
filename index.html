@@ -186,7 +186,7 @@ document.getElementById("sayacEnCok").innerText=enCokKelime;
 }
 function gercekSayaclariGetir(){
 var yol=location.pathname.replace(/\/$/,"")||"/";
-fetch("https://goatcounter.com"+encodeURIComponent(yol)+".json")
+fetch("https://yalinturkce.goatcounter.com"+encodeURIComponent(yol)+".json")
 .then(function(r){return r.ok?r.json():null})
 .then(function(d){if(d&&d.count)document.getElementById("sayacGercekKisi").innerText=d.count})
 .catch(function(){});
