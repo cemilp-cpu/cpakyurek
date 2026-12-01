@@ -4746,10 +4746,25 @@ const sozluk = [
 { A: "zone", B: "bölge" },
 { A: "zoom in", B: "yakınlaşma" },
 { A: "zoom out", B: "uzaklaşma" },
-{ A: "zoom", B: "yakınlaşma" }
+{ A: "zoom", B: "yakınlaşma" }, 
 
 
-
+{ "A": "lower", "B": "alt" },
+{ "A": "endüstriyel", "B": "yoğun üretim" },
+{ "A": "kompanzasyon", "B": "sanal eksiciklenme dengeleme" },
+{ "A": "fn f12", "B": "yanlışları sıralar" },
+{ "A": "uncaught syntax error", "B": "yakalanamayan yazyım yanlışı" },
+{ "A": "failed to load resource", "B": "kaynak yüklenemedi" },
+{ "A": "the server respondedwith a status of404", "B": "sunucu 404 durumunu yanıtladı" },
+{ "A": "://google.com", "B": "geminiye bağlan" },
+{ "A": " ", "B": " " },
+{ "A": " ", "B": " " },
+{ "A": " ", "B": " " },
+{ "A": "hücre aşağı ok ", "B": "en alta in" },
+{ "A": "ctrl yukarı ok", "B": "1. sıraya" },
+{ "A": "ctrl f sözcük yaz", "B": "sözcüge git" },
+{ "A": "ad kutusu satır sayısı", "B": "yazılı satır no dasınız" },
+{ "A": "veri sayfa sırala ", "B": "a dan z ye sıralama" }
 
 
  
