@@ -4749,8 +4749,8 @@ const sozluk = [
 { A: "zoom", B: "yakınlaşma" },
 
 
-{ "A": "veri sayfa sırala ", "B": "a dan z ye sıralama" },
-{ "A": "pending", "B": "beklemede" },
+{ A: "veri sayfa sırala ", "B": "a dan z ye sıralama" },
+{ A: "pending", "B": "beklemede" },
 { A: "{ "A": "lower", "B": "alt" },
 { A: "{ "A": "endüstriyel", "B": "yoğun üretim" },
 { A: "{ "A": "kompanzasyon", "B": "sanal eksiciklenme dengeleme" },
