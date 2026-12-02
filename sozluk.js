@@ -4746,12 +4746,29 @@ const sozluk = [
 { A: "zone", B: "bölge" },
 { A: "zoom in", B: "yakınlaşma" },
 { A: "zoom out", B: "uzaklaşma" },
-{ A: "zoom", B: "yakınlaşma" }
+{ A: "zoom", B: "yakınlaşma" },
+
+
+{ "A": "veri sayfa sırala ", "B": "a dan z ye sıralama" },
+{ "A": "pending", "B": "beklemede" },
+{ A: "{ "A": "lower", "B": "alt" }," , B: " " }, 
+{ A: "{ "A": "endüstriyel", "B": "yoğun üretim" }," , B: "" }, 
+{ A: "{ "A": "kompanzasyon", "B": "sanal eksiciklenme dengeleme" }," , B: "" }, 
+{ A: "{ "A": "fn f12", "B": "yanlışları sıralar" }," , B: "" }, 
+{ A: "{ "A": "uncaught syntax error", "B": "yakalanamayan yazyım yanlışı" }," , B: "" }, 
+{ A: "{ "A": "failed to load resource", "B": "kaynak yüklenemedi" }," , B: "" }, 
+{ A: "{ "A": "the server respondedwith a status of404", "B": "sunucu 404 durumunu yanıtladı" }," , B: "" }, 
+{ A: "{ "A": "://google.com", "B": "geminiye bağlan" }," , B: "" }, 
+{ A: "{ "A": "hücre aşağı ok ", "B": "en alta in" }," , B: "" }, 
+{ A: "{ "A": "ctrl yukarı ok", "B": "1. sıraya" }," , B: "" }, 
+{ A: "{ "A": "ctrl f sözcük yaz", "B": "sözcüge git" }," , B: "" }, 
+{ A: "{ "A": "ad kutusu satır sayısı", "B": "yazılı satır no dasınız" }," , B: "" }, 
+{ A: "{ "A": "veri sayfa sırala ", "B": "a dan z ye sıralama" }" , B: "" }
 
 
 
 
-
+ 
  
 
  ];
