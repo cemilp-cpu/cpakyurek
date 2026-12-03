@@ -59,8 +59,9 @@ input{width:100%;padding:8px 10px;font-size:24px;font-weight:900;border:2px soli
 <div>TOPLAM GİRİŞ<span class="sayi" id="sayacGiris">0</span></div>
 <div>TOPLAM ARAMA<span class="sayi" id="sayacArama">0</span></div>
 <div>GERÇEK KİŞİ<span class="sayi" id="sayacGercekKisi" data-goatcounter-visit="TOTAL" style="color:#ffcc00;">—</span><a class="gercek-link" href="https://goatcounter.com" target="_blank" rel="noopener">GÖR →</a></div>
-
 </div>
+
+
 <div class="yuruyen-satir">
 <div class="yuruyen-alan" title="Durdurmak için üzerine gelin"><div class="yuruyen-metin" id="yuruyenYazi">GÜNÜN ANIMSATICILARI YÜKLENİYOR...</div></div>
 <div class="hiz-kutusu">
@@ -92,7 +93,7 @@ var HIZ_SURELERI={YAVAS:42,ORTA:26,HIZLI:14};
 var TURK_ABECESI=["A","B","C","Ç","D","E","F","G","Ğ","H","I","İ","J","K","L","M","N","O","Ö","P","R","S","Ş","T","U","Ü","V","Y","Z","W","Q","X"];
 function duzenle(k){return String(k||"").toLocaleLowerCase('tr-TR').trim()}
 function buyukTr(k){return String(k||"").toLocaleUpperCase('tr-TR').trim()}
-function guvenliMetin(k){return String(k||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;")}
+function guvenliMetin(k){return String(k||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"'")}
 function baslat(){
 if(typeof sozluk==='undefined'||!Array.isArray(sozluk)){document.getElementById("sonuc").innerHTML="<span style='color:#b30000;'>sozluk.js yüklenemedi veya yazım hatası var.</span>";return}
 document.getElementById("toplam").innerText=sozluk.length;
@@ -138,10 +139,10 @@ for(var j=0;j<liste.length;j++){html+="<div style='padding:4px 0;border-bottom:1
 sonucAlani.innerHTML=html;
 }
 function baska(){
-if(!Array.isArray(sozluk)||sozluk.length===0)return;
-var r=sozluk[Math.floor(Math.random()*sozluk.length)];
-document.getElementById("ara").value=buyukTr(r.A);
-document.getElementById("sonuc").innerHTML="<div style='padding:6px 0;'><span style='color:#b30000;'>"+guvenliMetin(buyukTr(r.A))+"</span> ➔ <span style='color:#0d7a0d;'>"+guvenliMetin(buyukTr(r.B))+"</span></div>";
+var ara=document.getElementById("ara");
+ara.value="";
+document.getElementById("sonuc").innerHTML="";
+ara.focus();
 }
 function sil(){var ara=document.getElementById("ara");ara.value="";document.getElementById("sonuc").innerHTML="";ara.focus()}
 function oner(){
@@ -186,13 +187,11 @@ document.getElementById("sayacEnCok").innerText=enCokKelime;
 }
 }
 function gercekSayaclariGetir(){
-fetch("https://yalinturkce.goatcounter.com/counter/TOTAL.json")
+fetch("https://goatcounter.com")
 .then(function(r){return r.ok?r.json():null})
 .then(function(d){if(d&&d.count)document.getElementById("sayacGercekKisi").innerText=d.count})
 .catch(function(){});
 }
-
-
 window.addEventListener("DOMContentLoaded",baslat);
 </script>
 </body>
