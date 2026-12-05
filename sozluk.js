@@ -4763,10 +4763,22 @@ const sozluk = [
 { A: "ctrl yukarı ok", B: "1. sıraya" },
 { A: "ctrl f sözcük yaz", B: "sözcüge git" },
 { A: "ad kutusu satır sayısı", B: "yazılı satır no dasınız" },
-{ A: "veri sayfa sırala ", B: "a dan z ye sıralama" }
+{ A: "veri sayfa sırala ", B: "a dan z ye sıralama" },
 
 
-
+{ A: "://google.com" , B: "geminiye bağlan" }, 
+{ A: "hücre aşağı ok " , B: "en alta in" }, 
+{ A: "ctrl yukarı ok" , B: "1. sıraya" }, 
+{ A: "ctrl f sözcük yaz" , B: "sözcüge git" }, 
+{ A: "ad kutusu satır sayısı" , B: "yazılı satır no dasınız" }, 
+{ A: "veri sayfa sırala " , B: "a dan z ye sıralama" }, 
+{ A: "pending" , B: "beklemede" }, 
+{ A: "expession" , B: "deyiim" }, 
+{ A: "as far as" , B: "olabildiğince" }, 
+{ A: "sharing inrformation" , B: "bilgi paylaşma" }, 
+{ A: "by the way" , B: "bu arada" }, 
+{ A: "chunk" , B: "parça" }, 
+{ A: "let's figure it out" , B: "bunu çözelim" }
 
  
  
