@@ -4886,7 +4886,7 @@ const sozluk = [
 { A: "dirty - clean" , B: "kirli - temiz" }, 
 { A: "tall - short" , B: "uzun - kısa" }, 
 { A: "thick - thin" , B: "kalın - ince" }, 
-{ A: "hot - cold" , B: "sıcak - soğuk" }, "
+{ A: "hot - cold" , B: "sıcak - soğuk" }, 
 { A: "happy * sad" , B: "sev,nçli * üzgğn" }, 
 { A: "fast - slow" , B: "hızlı * yavaş" }, 
 { A: "near - far" , B: "yakın uzak" }, 
