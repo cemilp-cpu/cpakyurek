@@ -4922,12 +4922,12 @@ const sozluk = [
 { A: "buy - sell" , B: "satın al - sat" }, 
 { A: "above - below" , B: "yukarı aşağı" }, 
 { A: "queit - noisy" , B: "sesiz - gürültülü" }, 
-{ A: "inside - outside" , B: "içerde - dışarda" }, "
+{ A: "inside - outside" , B: "içerde - dışarda" }, 
 { A: "first - last" , B: "ilk - son" }, 
 { A: "kind - cruel" , B: "saygılı - kama" }, 
 { A: "more - less" , B: "daha  çok - dah az " }, 
-{ A: "truth - lie" , B: "gerçek - yalan" }, "
-{ A: "always - newer" , B: "her zaman - asla" }, "
+{ A: "truth - lie" , B: "gerçek - yalan" }, 
+{ A: "always - newer" , B: "her zaman - asla" }, 
 { A: "togather - alone" , B: "birlikte - yalnız" }, 
 { A: "easy - diffucult" , B: "kolay - zor" }, 
 { A: "bright - dark" , B: "aydınlık - karanlık" }
