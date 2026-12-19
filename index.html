@@ -191,15 +191,55 @@ for(var i=0;i<liste.length;i++)html+="<span class='konu-tusu' onclick=\"konuDoku
 kutu.innerHTML=html;
 }
 
-function konuDokum(secilenKonu){
-var hedef=buyukTr(secilenKonu),sonucAlani=document.getElementById("sonuc"),bulunanlar=[];
-for(var i=0;i<sozluk.length;i++){
-if(konuTespitEt(sozluk[i]).indexOf(hedef)!==-1)bulunanlar.push(sozluk[i]);
+function konuDokum(secilenKonu) {
+var hedef = buyukTr(secilenKonu);
+var sonucAlani = document.getElementById("sonuc");
+var bulunanlar = [];
+for (var i = 0; i < sozluk.length; i++) {
+var kList = konuTespitEt(sozluk[i]);
+if (kList.indexOf(hedef) !== -1) bulunanlar.push(sozluk[i]);
 }
-var html="<div style='margin-bottom:6px;color:#0d47a1;'><b>"+guvenli(secilenKonu)+"</b> KONUSU ("+bulunanlar.length+" ADET):</div>";
-for(var n=0;n<bulunanlar.length;n++)html+=satirBicimle(bulunanlar[n],"");
-sonucAlani.innerHTML=html;
+bulunanlar.sort(function(x, y) {
+return buyukTr(x.A).localeCompare(buyukTr(y.A), 'tr-TR');
+});
+var html = "<div style='margin-bottom:6px;color:#0d47a1;'><b>" + guvenli(secilenKonu) + "</b> KONUSU (" + bulunanlar.length + " ADET):</div>";
+for (var n = 0; n < bulunanlar.length; n++) html += satirBicimle(bulunanlar[n], "");
+sonucAlani.innerHTML = html;
 }
+
+function abeceOlustur() {
+var kutu = document.getElementById("harfler");
+if (!kutu) return;
+var html = "";
+for (var i = 0; i < TURK_ABECESI.length; i++) {
+var h = TURK_ABECESI[i];
+html += "<span class='abece-tusu' onclick=\"abeceDokum('" + h + "')\">" + h + "</span>";
+}
+kutu.innerHTML = html;
+}
+
+function abeceDokum(harf) {
+if (!harf) return;
+var hedef = buyukTr(harf);
+var sonucAlani = document.getElementById("sonuc");
+var bulunanlar = [];
+for (var i = 0; i < sozluk.length; i++) {
+var temizA = buyukTr(sozluk[i].A).replace(/^[^A-ZÇĞİÖŞÜWQX]+/, "");
+if (temizA.charAt(0) === hedef) bulunanlar.push(sozluk[i]);
+}
+bulunanlar.sort(function(x, y) {
+return buyukTr(x.A).localeCompare(buyukTr(y.A), 'tr-TR');
+});
+if (bulunanlar.length === 0) {
+sonucAlani.innerHTML = "<span style='color:#b30000;'>\"" + guvenli(harf) + "\" harfi ile başlayan kayıt bulunamadı.</span>";
+return;
+}
+var html = "<div style='margin-bottom:6px;color:#222;'><b>" + guvenli(harf) + "</b> HARFİ İLE BAŞLAYANLAR (" + bulunanlar.length + " ADET):</div>";
+for (var j = 0; j < bulunanlar.length; j++) html += satirBicimle(bulunanlar[j], "");
+sonucAlani.innerHTML = html;
+}
+
+
 
 function abeceOlustur(){
 var kutu=document.getElementById("harfler");if(!kutu)return;var html="";
