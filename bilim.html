@@ -6,205 +6,121 @@
 <title>YALIN TÜRKÇE SÖZCÜK ÖNERİLERİ</title>
 <style>
 body {
-  font-family: Arial, sans-serif;
-  background-color: #c5d8e8;
-  display: flex;
-  justify-content: center;
-  padding: 20px;
+font-family: Arial, sans-serif;
+background-color: #c5d8e8;
+display: flex;
+justify-content: center;
+align-items: center;
+padding: 20px;
 }
 .ana-kutu {
-  width: 760px;
-  background-color: #dbe7f3;
-  padding: 25px;
-  border-radius: 20px;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+width: 700px;
+background-color: #dbe7f3;
+padding: 25px;
+border-radius: 20px;
+box-shadow: 0 4px 10px rgba(0,0,0,0.15);
 }
 .ust-banner {
-  background-color: #4a4a4a;
-  color: #f5ab35;
-  text-align: center;
-  padding: 8px;
-  font-weight: bold;
-  border-radius: 10px 10px 0 0;
-  letter-spacing: 1px;
+background-color: #4a4a4a;
+color: #f5ab35;
+text-align: center;
+padding: 8px;
+font-weight: bold;
+border-top-left-radius: 10px;
+border-top-right-radius: 10px;
+letter-spacing: 1px;
 }
 .ana-baslik-kutusu {
-  background-color: #ffd834;
-  color: #d32f2f;
-  text-align: center;
-  padding: 20px;
-  font-size: 20px;
-  font-weight: bold;
-  border-radius: 0 0 10px 10px;
-  margin-bottom: 20px;
-  line-height: 1.4;
+background-color: #ffd834;
+color: #d32f2f;
+text-align: center;
+padding: 20px;
+font-size: 20px;
+font-weight: bold;
+border-bottom-left-radius: 10px;
+border-bottom-right-radius: 10px;
+margin-bottom: 25px;
+line-height: 1.4;
 }
 .girdi-satiri {
-  display: flex;
-  gap: 8px;
-  margin-bottom: 18px;
-  flex-wrap: wrap;
+display: flex;
+gap: 15px;
+margin-bottom: 25px;
 }
 .girdi-kutusu {
-  flex: 1;
-  min-width: 190px;
-  padding: 12px 15px;
-  font-size: 16px;
-  border: 1px solid #ccc;
-  border-radius: 15px;
-  outline: none;
+flex: 1;
+padding: 12px 20px;
+font-size: 16px;
+border: 1px solid #ccc;
+border-radius: 15px;
+outline: none;
 }
-button {
-  color: white;
-  border: none;
-  padding: 12px 15px;
-  font-size: 13px;
-  border-radius: 15px;
-  cursor: pointer;
-  font-weight: bold;
+.buton-ara {
+background-color: #4b8b54;
+color: white;
+border: none;
+padding: 12px 25px;
+font-size: 16px;
+border-radius: 15px;
+cursor: pointer;
+font-weight: bold;
 }
-.buton-ara { background-color: #4b8b54; }
-.buton-temizle { background-color: #e75a40; }
-.buton-dokum { background-color: #2b6cb0; }
-.buton-yukle { background-color: #6b46c1; }
-.kucuk-buton {
-  padding: 6px 12px;
-  font-size: 12px;
-  border-radius: 8px;
-  margin-left: 6px;
+.buton-temizle {
+background-color: #e75a40;
+color: white;
+border: none;
+padding: 12px 25px;
+font-size: 16px;
+border-radius: 15px;
+cursor: pointer;
+font-weight: bold;
 }
-.buton-duzenle { background-color: #d97706; }
-.buton-sil { background-color: #dc2626; }
-.buton-onayla { background-color: #4b8b54; }
-.buton-gonder { background-color: #d4a017; }
-.buton-ek-oneri { background-color: #2b6cb0; margin-top: 8px; margin-left: 0; }
 .sonuc-alani {
-  background-color: #e8f0f8;
-  min-height: 110px;
-  border-radius: 15px;
-  padding: 20px 20px 55px 20px;
-  position: relative;
-  line-height: 1.6;
+background-color: #e8f0f8;
+min-height: 100px;
+border-radius: 15px;
+padding: 20px;
+font-size: 16px;
+color: #555;
+position: relative;
+margin-bottom: 10px;
 }
-.sonuc-satiri {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  background-color: #f4f8fc;
-  padding: 10px 14px;
-  border-radius: 10px;
-  margin-bottom: 8px;
-  border: 1px solid #d0dfee;
-  flex-wrap: wrap;
-  gap: 8px;
+.toplam-sozcuk-rozeti {
+position: absolute;
+bottom: 15px;
+right: 15px;
+background-color: #edd94c;
+color: #444;
+padding: 6px 15px;
+border-radius: 12px;
+font-weight: bold;
+font-size: 14px;
 }
-.kutu-oneri {
-  margin-top: 12px;
-  padding: 14px;
-  background-color: #fff9db;
-  border: 1px dashed #d4a017;
-  border-radius: 10px;
-}
-.yon-secimi {
-  display: flex;
-  gap: 15px;
-  margin: 10px 0;
-  font-size: 14px;
-  flex-wrap: wrap;
-}
-.oneri-satir {
-  display: flex;
-  gap: 8px;
-}
-.oneri-girdi {
-  flex: 1;
-  padding: 8px;
-  border-radius: 8px;
-  border: 1px solid #ccc;
-}
-.kutu-onay {
-  margin-top: 12px;
-  padding: 12px;
-  background-color: #e6f4ea;
-  border: 1px solid #4b8b54;
-  border-radius: 10px;
-}
-.kutu-yukleme-ozet {
-  margin-top: 12px;
-  padding: 14px;
-  background-color: #f3e8ff;
-  border: 1px solid #6b46c1;
-  border-radius: 10px;
-}
-.onay-butonlar { margin-top: 8px; }
-.kutu-dokum {
-  margin-top: 15px;
-  padding: 12px;
-  background-color: #ffffff;
-  border: 1px solid #2b6cb0;
-  border-radius: 10px;
-}
-.dokum-ust {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 8px;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.dokum-kutusu {
-  width: 100%;
-  height: 160px;
-  font-family: monospace;
-  font-size: 13px;
-  padding: 8px;
-  box-sizing: border-box;
-}
-.toplam-rozet {
-  position: absolute;
-  bottom: 12px;
-  right: 15px;
-  background-color: #edd94c;
-  color: #444;
-  padding: 6px 14px;
-  border-radius: 12px;
-  font-weight: bold;
-  font-size: 13px;
-}
-.yesil-yazi { color: #2e7d32; font-weight: bold; }
-.mavi-yazi { color: #2b6cb0; font-weight: bold; }
-.kirmizi-yazi { color: #c62828; font-weight: bold; }
-.mor-yazi { color: #553c9a; font-weight: bold; }
 </style>
 </head>
 <body>
 
 <div class="ana-kutu">
-  <div class="ust-banner">★ CEMİL PAKYÜREK / 1973 / İTÜ ★</div>
-  <div class="ana-baslik-kutusu">
-    YABANCI KÖKENLİ BİLİM SÖZCÜKLERİNE<br>YALIN TÜRKÇE SÖZCÜK ÖNERİLERİ
-  </div>
+<div class="ust-banner">★ CEMİL PAKYÜREK / 1973 / İTÜ ★</div>
+<div class="ana-baslik-kutusu">
+YABANCI KÖKENLİ BİLİM SÖZCÜKLERİNE<br>YALIN TÜRKÇE SÖZCÜK ÖNERİLERİ
+</div>
 
-  <div class="girdi-satiri">
-    <input type="text" id="aramaKutusu" class="girdi-kutusu" placeholder="motor veya döndüren yaz" oninput="this.value = this.value.toLocaleUpperCase('tr-TR')">
-    <button class="buton-ara" onclick="sozcukAra()">➤ Ara</button>
-    <button class="buton-temizle" onclick="temizle()">☧ BAŞKA SORU SOR</button>
-    <button class="buton-yukle" onclick="document.getElementById('dosyaSecici').click()">📤 DOSYADAN YÜKLE</button>
-    <button class="buton-dokum" onclick="dokumAl()">📥 DÖKÜM AL</button>
-    <input type="file" id="dosyaSecici" accept=".txt,.js,.json,.html,.csv" style="display:none" onchange="dosyadanYukle(event)">
-  </div>
+<div class="girdi-satiri">
+<input type="text" id="aramaKutusu" class="girdi-kutusu" placeholder="motor veya döndüren yaz" oninput="harfleriBuyut(this)">
+<button class="buton-ara" onclick="sozcukAra()">➤ Ara</button>
+<button class="buton-temizle" onclick="temizle()">☧ BAŞKA SORU SOR</button>
+</div>
 
-  <div class="sonuc-alani">
-    <div id="metinEkrani">Kelime yazıp Ara tuşuna basın veya elinizdeki listeyi "Dosyadan Yükle" ile aktarın.</div>
-    <div id="ekOneriAlani"></div>
-    <div id="degerlendirmeAlani"></div>
-    <div id="dokumAlani"></div>
-    <div class="toplam-rozet" id="sayacEkrani">TOPLAM SÖZCÜK: 0</div>
-  </div>
+<div class="sonuc-alani">
+<div id="metinEkrani">Kelime yazıp Ara tuşuna basın.</div>
+<div class="toplam-sozcuk-rozeti" id="sayacEkrani">TOPLAM SÖZCÜK: 0</div>
+</div>
 </div>
 
 <script>
-const ilkHavuz = [
+// VERİ HAVUZU (Buraya kendi sözcük dizinizi doğrudan ekleyebilirsiniz)
+const veriHavuzu = [
 { A:"ability", B:"yapabilirlik"},
 { A:"abort", B:"geçersiz"},
 { A:"absolute reality", B:"koşulsuz gerçeklik"},
@@ -1204,391 +1120,58 @@ const ilkHavuz = [
 { A: "psikoloji" , B: "davranış bilimi" },
 { A:"zone", B:"bölge"},
 { A:"wide angle", B:"geniş açı"}
-  
+ 
 ];
 
-let kayitliHavuz = JSON.parse(localStorage.getItem("tamYalinSozcukHavuzu") || "null");
-let veriHavuzu = (kayitliHavuz || ilkHavuz).map(function(x) {
-  return { A: (x.A || x.a || "").trim(), B: (x.B || x.b || "").trim() };
-});
-
-let bekleyenler = [];
-
-function el(etiket, sinif, metin) {
-  const oge = document.createElement(etiket);
-  if (sinif) oge.className = sinif;
-  if (metin) oge.textContent = metin;
-  return oge;
+// Yazılan harfleri ekranda Türkçe BÜYÜK harfe çevirir
+function harfleriBuyut(eleman) {
+let konum = eleman.selectionStart;
+eleman.value = eleman.value.toLocaleUpperCase('tr-TR');
+eleman.setSelectionRange(konum, konum);
 }
 
-function havuzuKaydet() {
-  localStorage.setItem("tamYalinSozcukHavuzu", JSON.stringify(veriHavuzu));
-  sayacGuncelle();
+// Sayfa ilk açıldığında havuzdaki sözcük sayısını ekrana yazar
+function sayaciBaslat() {
+document.getElementById("sayacEkrani").innerText = "TOPLAM SÖZCÜK: " + veriHavuzu.length;
 }
 
-function sayacGuncelle() {
-  document.getElementById("sayacEkrani").textContent = "TOPLAM SÖZCÜK: " + veriHavuzu.length;
-}
-sayacGuncelle();
-
-function ciftZatenVarMi(aDeger, bDeger, haricIndeks) {
-  const aK = aDeger.trim().toLocaleLowerCase("tr-TR");
-  const bK = bDeger.trim().toLocaleLowerCase("tr-TR");
-
-  const havuzdaVar = veriHavuzu.some(function(item, idx) {
-    if (haricIndeks !== undefined && idx === haricIndeks) return false;
-    return item.A.toLocaleLowerCase("tr-TR") === aK && item.B.toLocaleLowerCase("tr-TR") === bK;
-  });
-
-  const bekleyendeVar = bekleyenler.some(function(item) {
-    return item.A.toLocaleLowerCase("tr-TR") === aK && item.B.toLocaleLowerCase("tr-TR") === bK;
-  });
-
-  return havuzdaVar || bekleyendeVar;
-}
-
-function dosyadanYukle(event) {
-  const dosya = event.target.files[0];
-  if (!dosya) return;
-
-  const okuyucu = new FileReader();
-  okuyucu.onload = function(e) {
-    const icerik = e.target.result;
-    const eslesmeKalibi = /\{\s*[aA]\s*:\s*["']([^"']+)["']\s*,\s*[bB]\s*:\s*["']([^"']+)["']\s*\}/g;
-    let eslesme;
-    let bulunanSayisi = 0;
-    let eklenenSayisi = 0;
-    let yinelenenSayisi = 0;
-
-    const mevcutAnahtarlar = new Set();
-    veriHavuzu.forEach(function(item) {
-      mevcutAnahtarlar.add(item.A.toLocaleLowerCase("tr-TR") + "|||" + item.B.toLocaleLowerCase("tr-TR"));
-    });
-
-    while ((eslesme = eslesmeKalibi.exec(icerik)) !== null) {
-      bulunanSayisi++;
-      const temizA = eslesme[1].trim().toLocaleLowerCase("tr-TR");
-      const temizB = eslesme[2].trim().toLocaleLowerCase("tr-TR");
-
-      if (!temizA || !temizB) continue;
-
-      const anahtar = temizA + "|||" + temizB;
-      if (mevcutAnahtarlar.has(anahtar)) {
-        yinelenenSayisi++;
-      } else {
-        mevcutAnahtarlar.add(anahtar);
-        veriHavuzu.push({ A: temizA, B: temizB });
-        eklenenSayisi++;
-      }
-    }
-
-    havuzuKaydet();
-
-    const ekran = document.getElementById("metinEkrani");
-    document.getElementById("ekOneriAlani").textContent = "";
-    document.getElementById("dokumAlani").textContent = "";
-    ekran.textContent = "";
-
-    const ozetKutu = el("div", "kutu-yukleme-ozet");
-    if (bulunanSayisi === 0) {
-      ozetKutu.appendChild(el("span", "kirmizi-yazi", 'Seçilen dosyada { A:"...", B:"..." } biçiminde sözcük kaydı bulunamadı.'));
-    } else {
-      const baslik = el("div", "mor-yazi", "DOSYADAN YÜKLEME TAMAMLANDI (" + dosya.name + ")");
-      const detay1 = el("div", "", "• Dosyada okunan toplam kayıt: " + bulunanSayisi);
-      const detay2 = el("div", "yesil-yazi", "• Havuza yeni eklenen özgün kayıt: " + eklenenSayisi);
-      const detay3 = el("div", "kirmizi-yazi", "• Yinelenen olduğu için engellenen kayıt: " + yinelenenSayisi);
-      ozetKutu.append(baslik, detay1, detay2, detay3);
-    }
-    ekran.appendChild(ozetKutu);
-
-    event.target.value = "";
-  };
-
-  okuyucu.readAsText(dosya, "UTF-8");
-}
-
+// Sözcük Arama İşlevi (Harf büyüklüğüne ve A/B yapısına tam uyumlu)
 function sozcukAra() {
-  const ham = document.getElementById("aramaKutusu").value.trim();
-  const aranan = ham.toLocaleLowerCase("tr-TR");
-  const ekran = document.getElementById("metinEkrani");
-  const ekOneriAlani = document.getElementById("ekOneriAlani");
-  document.getElementById("dokumAlani").textContent = "";
-  ekran.textContent = "";
-  ekOneriAlani.textContent = "";
+let aranan = document.getElementById("aramaKutusu").value.trim().toLocaleUpperCase('tr-TR');
+let ekran = document.getElementById("metinEkrani");
 
-  if (!aranan) {
-    ekran.textContent = "Lütfen bir sözcük yazın.";
-    return;
-  }
-
-  let aBulundu = false;
-  let bBulundu = false;
-
-  veriHavuzu.forEach(function(s, indeks) {
-    const aKucuk = s.A.toLocaleLowerCase("tr-TR");
-    const bKucuk = s.B.toLocaleLowerCase("tr-TR");
-    const aBuyuk = s.A.toLocaleUpperCase("tr-TR");
-    const bBuyuk = s.B.toLocaleUpperCase("tr-TR");
-
-    if (aKucuk === aranan) {
-      aBulundu = true;
-      ekran.appendChild(sonucSatiriOlustur("A", aBuyuk, bBuyuk, indeks));
-    }
-    if (bKucuk === aranan) {
-      bBulundu = true;
-      ekran.appendChild(sonucSatiriOlustur("B", aBuyuk, bBuyuk, indeks));
-    }
-  });
-
-  if (aBulundu || bBulundu) {
-    const varsayilanYon = (aBulundu && !bBulundu) ? "A" : ((!aBulundu && bBulundu) ? "B" : "A");
-    const btnEk = el("button", "kucuk-buton buton-ek-oneri", '+ "' + ham + '" İçin Farklı Bir Karşılık Öner (Her İki Yön)');
-    btnEk.onclick = function() {
-      ekOneriAlani.textContent = "";
-      ekOneriAlani.appendChild(oneriFormuOlustur(ham, true, varsayilanYon));
-    };
-    ekOneriAlani.appendChild(btnEk);
-  } else {
-    ekran.appendChild(oneriFormuOlustur(ham, false, "A"));
-  }
+if (aranan === "") {
+ekran.innerText = "Lütfen bir sözcük yazınız.";
+return;
 }
 
-function sonucSatiriOlustur(yon, aBuyuk, bBuyuk, indeks) {
-  const satir = el("div", "sonuc-satiri");
-  const yazi = el("div");
-
-  if (yon === "A") {
-    yazi.append("Dışarılısı sözcüğü (", el("b", "", aBuyuk), ") bulundu. Yalın Türkçe karşılığı (", el("span", "yesil-yazi", bBuyuk), ")");
-  } else {
-    yazi.append("Yalın Türkçe sözcüğü (", el("span", "yesil-yazi", bBuyuk), ") bulundu. Dışarılısı karşılığı (", el("b", "", aBuyuk), ")");
-  }
-
-  const butonKutu = el("div");
-  const btnDuzenle = el("button", "kucuk-buton buton-duzenle", "Düzenle");
-  btnDuzenle.onclick = function() { kayitDuzenle(indeks); };
-
-  const btnSil = el("button", "kucuk-buton buton-sil", "Sil");
-  btnSil.onclick = function() { kayitSil(indeks); };
-
-  butonKutu.append(btnDuzenle, btnSil);
-  satir.append(yazi, butonKutu);
-  return satir;
-}
-
-function oneriFormuOlustur(ham, ekOneriMi, varsayilanYon) {
-  const kapsayici = el("div");
-
-  if (!ekOneriMi) {
-    const uyari = el("div");
-    uyari.append(el("b", "", '"' + ham + '"'), " için tam eşleşen karşılık bulunamadı.");
-    kapsayici.appendChild(uyari);
-  }
-
-  const kutu = el("div", "kutu-oneri");
-  const baslik = el("b", "", '"' + ham + '" sözcüğünün yönünü seçip yeni karşılığını yazın:');
-
-  const yonSecimi = el("div", "yon-secimi");
-  const lblA = el("label");
-  const radA = el("input");
-  radA.type = "radio";
-  radA.name = "sozcukTuru_" + (ekOneriMi ? "ek" : "yeni");
-  radA.value = "A";
-  lblA.append(radA, " Dışarılısı (A) ➔ Yalın Türkçe (B) karşılığı önereceğim");
-
-  const lblB = el("label");
-  const radB = el("input");
-  radB.type = "radio";
-  radB.name = "sozcukTuru_" + (ekOneriMi ? "ek" : "yeni");
-  radB.value = "B";
-  lblB.append(radB, " Yalın Türkçe (B) ➔ Dışarılısı (A) karşılığını yazacağım");
-
-  yonSecimi.append(lblA, lblB);
-
-  const satir = el("div", "oneri-satir");
-  const girdi = el("input", "oneri-girdi");
-  girdi.type = "text";
-
-  if (varsayilanYon === "B") {
-    radB.checked = true;
-    girdi.placeholder = "Dışarılısı (A) karşılığını yazın...";
-  } else {
-    radA.checked = true;
-    girdi.placeholder = "Yalın Türkçe (B) karşılığını yazın...";
-  }
-
-  radA.onchange = function() { girdi.placeholder = "Yalın Türkçe (B) karşılığını yazın..."; };
-  radB.onchange = function() { girdi.placeholder = "Dışarılısı (A) karşılığını yazın..."; };
-
-  const btnGonder = el("button", "buton-gonder", "Değerlendirmeye Al");
-  btnGonder.onclick = function() {
-    const karsilik = girdi.value.trim();
-    if (!karsilik) {
-      alert("Lütfen karşılık sözcüğü yazın.");
-      return;
-    }
-
-    const sorulanKucuk = ham.toLocaleLowerCase("tr-TR");
-    const karsilikKucuk = karsilik.toLocaleLowerCase("tr-TR");
-    const kayit = radA.checked
-      ? { A: sorulanKucuk, B: karsilikKucuk }
-      : { A: karsilikKucuk, B: sorulanKucuk };
-
-    if (ciftZatenVarMi(kayit.A, kayit.B)) {
-      alert('Bu eşleşme ({ A:"' + kayit.A + '", B:"' + kayit.B + '" }) havuzda veya değerlendirme sırasında zaten kayıtlı! Farklı bir karşılık yazabilirsiniz.');
-      return;
-    }
-
-    bekleyenler.push(kayit);
-    document.getElementById("ekOneriAlani").textContent = "";
-    const ekran = document.getElementById("metinEkrani");
-    ekran.textContent = "";
-    ekran.appendChild(el("span", "mavi-yazi", '"{ A:"' + kayit.A + '", B:"' + kayit.B + '" }" önerisi değerlendirmeye alındı.'));
-    bekleyenleriCiz();
-  };
-
-  satir.append(girdi, btnGonder);
-  kutu.append(baslik, yonSecimi, satir);
-  kapsayici.appendChild(kutu);
-  return kapsayici;
-}
-
-function kayitDuzenle(indeks) {
-  const mevcut = veriHavuzu[indeks];
-  const yeniA = prompt("Dışarılısı (A:) sözcüğünü düzenleyin:", mevcut.A);
-  if (yeniA === null) return;
-  const yeniB = prompt("Yalın Türkçe (B:) karşılığını düzenleyin:", mevcut.B);
-  if (yeniB === null) return;
-
-  const temizA = yeniA.trim().toLocaleLowerCase("tr-TR");
-  const temizB = yeniB.trim().toLocaleLowerCase("tr-TR");
-
-  if (!temizA || !temizB) {
-    alert("Sözcük alanları boş bırakılamaz.");
-    return;
-  }
-
-  if (ciftZatenVarMi(temizA, temizB, indeks)) {
-    alert('Bu eşleşme ({ A:"' + temizA + '", B:"' + temizB + '" }) havuzda zaten var! Yinelenen kayıt oluşturulamaz.');
-    return;
-  }
-
-  veriHavuzu[indeks] = { A: temizA, B: temizB };
-  havuzuKaydet();
-  sozcukAra();
-}
-
-function kayitSil(indeks) {
-  const mevcut = veriHavuzu[indeks];
-  if (!confirm('{ A:"' + mevcut.A + '", B:"' + mevcut.B + '" } kaydını silmek istediğinize emin misiniz?')) return;
-  veriHavuzu.splice(indeks, 1);
-  havuzuKaydet();
-  sozcukAra();
-}
-
-function bekleyenleriCiz() {
-  const alan = document.getElementById("degerlendirmeAlani");
-  alan.textContent = "";
-
-  bekleyenler.forEach(function(o, i) {
-    const kutu = el("div", "kutu-onay");
-    const ust = el("div");
-    ust.append(el("b", "", "DEĞERLENDİRME: "), el("code", "", '{ A:"' + o.A + '", B:"' + o.B + '" }'));
-
-    const alt = el("div", "onay-butonlar");
-    const btnOnay = el("button", "kucuk-buton buton-onayla", "Onayla ve Ekle");
-    btnOnay.onclick = function() {
-      const ekran = document.getElementById("metinEkrani");
-      ekran.textContent = "";
-
-      if (ciftZatenVarMi(o.A, o.B)) {
-        bekleyenler.splice(i, 1);
-        bekleyenleriCiz();
-        ekran.appendChild(el("span", "kirmizi-yazi", 'Uyarı: { A:"' + o.A + '", B:"' + o.B + '" } havuzda zaten bulunduğu için tekrar eklenmedi.'));
-        return;
-      }
-
-      veriHavuzu.push({ A: o.A, B: o.B });
-      havuzuKaydet();
-      bekleyenler.splice(i, 1);
-      bekleyenleriCiz();
-      ekran.appendChild(el("span", "yesil-yazi", '{ A:"' + o.A + '", B:"' + o.B + '" } havuza eklendi!'));
-    };
-
-    const btnRed = el("button", "kucuk-buton buton-sil", "Reddet");
-    btnRed.onclick = function() {
-      bekleyenler.splice(i, 1);
-      bekleyenleriCiz();
-      document.getElementById("metinEkrani").textContent = "Öneri reddedildi.";
-    };
-
-    alt.append(btnOnay, btnRed);
-    kutu.append(ust, alt);
-    alan.appendChild(kutu);
-  });
-}
-
-function temizle() {
-  document.getElementById("aramaKutusu").value = "";
-  document.getElementById("metinEkrani").textContent = "Kelime yazıp Ara tuşuna basın.";
-  document.getElementById("ekOneriAlani").textContent = "";
-  document.getElementById("dokumAlani").textContent = "";
-  document.getElementById("aramaKutusu").focus();
-}
-
-function dokumAl() {
-  const siraliHavuz = veriHavuzu.slice().sort(function(x, y) {
-    const farkA = x.A.localeCompare(y.A, "tr-TR");
-    if (farkA !== 0) return farkA;
-    return x.B.localeCompare(y.B, "tr-TR");
-  });
-
-  const satirlar = siraliHavuz.map(function(s) {
-    return '{ A:"' + s.A + '", B:"' + s.B + '" },';
-  }).join("
-");
-
-  const dosyaMetni = "// TOPLAM SÖZCÜK: " + siraliHavuz.length + " (ABECESEL SIRALI)
-const veriHavuzu = [
-" + satirlar + "
-];";
-
-  const dokumAlani = document.getElementById("dokumAlani");
-  dokumAlani.textContent = "";
-
-  const kutu = el("div", "kutu-dokum");
-  const ust = el("div", "dokum-ust");
-  const baslik = el("span", "mavi-yazi", "GÜNCEL ABECESEL HAVUZ DÖKÜMÜ (" + siraliHavuz.length + " Sözcük)");
-
-  const btnKopyala = el("button", "kucuk-buton buton-onayla", "Panoya Kopyala");
-  const metinKutusu = el("textarea", "dokum-kutusu");
-  metinKutusu.value = dosyaMetni;
-
-  btnKopyala.onclick = function() {
-    metinKutusu.select();
-    document.execCommand("copy");
-    alert("Abecesel döküm panoya kopyalandı!");
-  };
-
-  ust.append(baslik, btnKopyala);
-  kutu.append(ust, metinKutusu);
-  dokumAlani.appendChild(kutu);
-
-  try {
-    const blob = new Blob([dosyaMetni], { type: "text/plain;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = "yalin_turkce_abecesel_dokum.txt";
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
-  } catch (e) {}
-}
-
-document.getElementById("aramaKutusu").addEventListener("keypress", function(e) {
-  if (e.key === "Enter") sozcukAra();
+// A veya B alanlarında büyük/küçük harf fark etmeksizin arama yapar
+let sonuc = veriHavuzu.find(o => {
+let degerA = String(o.A || o.yabanci || "").toLocaleUpperCase('tr-TR');
+let degerB = String(o.B || o.turkce || "").toLocaleUpperCase('tr-TR');
+return degerA === aranan || degerB === aranan;
 });
+
+if (sonuc) {
+let yabanciMetin = String(sonuc.A || sonuc.yabanci).toLocaleUpperCase('tr-TR');
+let turkceMetin = String(sonuc.B || sonuc.turkce).toLocaleUpperCase('tr-TR');
+
+ekran.innerHTML = "<b>Yabancı Sözcük:</b> " + yabanciMetin +
+"<br><b>Yalın Türkçe Karşılığı:</b> " + turkceMetin;
+} else {
+ekran.innerText = "Aranan sözcük bulunamadı.";
+}
+}
+
+// Temizleme İşlevi
+function temizle() {
+document.getElementById("aramaKutusu").value = "";
+document.getElementById("metinEkrani").innerText = "Kelime yazıp Ara tuşuna basın.";
+}
+
+// Sayfa yüklendiğinde otomatik çalışır
+window.onload = sayaciBaslat;
 </script>
+
 </body>
 </html>
