@@ -252,3 +252,18 @@ var html = "<div style='margin-bottom:6px;color:#222;'><b>" + guvenli(harf) + "<
 for (var j = 0; j < bulunanlar.length; j++) html += satirBicimle(bulunanlar[j], hedef);
 sonucAlani.innerHTML = html;
 }
+
+function sayaclariBaslat() {
+var g = Number(localStorage.getItem("s_g") || 0) + 1;
+localStorage.setItem("s_g", g);
+document.getElementById("sayacGiris").innerText = g;
+document.getElementById("sayacArama").innerText = localStorage.getItem("s_a") || 0;
+}
+function aramaSayaciArtir(s) {
+var a = Number(localStorage.getItem("s_a") || 0) + 1;
+localStorage.setItem("s_a", a);
+document.getElementById("sayacArama").innerText = a;
+if (s) document.getElementById("sayacEnCok").innerText = s;
+}
+function gercekKisiGetir() {}
+baslat();  
