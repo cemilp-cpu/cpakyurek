@@ -1,0 +1,11 @@
+// TOPLAM SÖZCÜK: 8 (ABECESEL SIRALI)
+const veriHavuzu = [
+{ A:"ability", B:"yapabilirlik" },
+{ A:"abort", B:"geçersiz" },
+{ A:"absolute reality", B:"koşulsuz gerçeklik" },
+{ A:"nisa", B:"tanımlayabilen dişi" },
+{ A:"ögecik", B:"atom" },
+{ A:"proton", B:"artıcık" },
+{ A:"wide angle", B:"geniş açı" },
+{ A:"zone", B:"bölge" },
+];
