@@ -100,9 +100,38 @@ fetch('https://counterapi.dev')
 .then(res => res.json())
 .then(data => { document.getElementById('aramaSayisi').innerText = data.count; });
 }
+function aramaSayaciArtir() {
+fetch("https://counterapi.dev")
+.then(function(r) { return r.json(); })
+.then(function(d) {
+var el = document.getElementById("aramaSayisi");
+if (el) el.textContent = d.count;
+})
+.catch(function() {});
+}
 
-<script src="sozluk.js"></
+function sayaclariYukle() {
+fetch("https://counterapi.dev")
+.then(function(r) { return r.json(); })
+.then(function(d) {
+var el = document.getElementById("gezenSayisi");
+if (el) el.textContent = d.count;
+})
+.catch(function() {});
+
+fetch("https://counterapi.dev")
+.then(function(r) { return r.json(); })
+.then(function(d) {
+var el = document.getElementById("aramaSayisi");
+if (el) el.textContent = d.count || 0;
+})
+.catch(function() {});
+}
+
 baslat();
+sayaclariYukle();
 </script>
 </body>
 </html>
+
+
