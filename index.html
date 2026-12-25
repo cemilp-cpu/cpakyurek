@@ -87,51 +87,239 @@ body{margin:0;padding:16px;background:linear-gradient(135deg,#3b7ddd 0%,#2659b8 
 
   <div class="alt-bilgi">cemilp@gmail.com • 0532.3719749 • SAĞLIK DİLEKLERİM VE SAYGILARIMLA</div>
 </div>
-fetch('https://counterapi.dev')
-.then(res => res.json())
-.then(data => { document.getElementById('gezenSayisi').innerText = data.count; });
 
-fetch('https://counterapi.dev')
-.then(res => res.json())
-.then(data => { document.getElementById('aramaSayisi').innerText = data.count || 0; });
+<script src="sozluk.js"></script>
+<script>
+var TURK_ABECESI = ["A","B","C","Ç","D","E","F","G","Ğ","H","I","İ","J","K","L","M","N","O","Ö","P","R","S","Ş","T","U","Ü","V","Y","Z","W","Q","X"];
+var KONU_ANAHTARLARI = {
+  "BİLİM": ["atom","ögecik","fizik","kimya","biyoloji","matematik","geometri","deney","gözlem","rasathane","evren","gezegen","yıldız","enerji","molekül","özdecik","hücre","göze","elektron","eksicik","proton","artıcık","nötron","yüksüzcük","teori","kuram","hipotez","varsayım","formül","element","radyasyon","ışınım","laboratuvar","deneylik","teleskop","ırakgörür","mikroskop","küçükgörür"],
+  "YAZILIM": ["yazılım","donanım","bilgisayar","veri","program","izlence","algoritma","sunucu","internet","genelağ","sistem","dizge","dosya","kütük","klasör","dizin","bellek","işlemci","ekran","görüntülük","klavye","düğmetakımı","fare","imleç","siber","şifre","parola","güncelleme","sürüm","uygulama","veri tabanı","yapay zeka"],
+  "BELGELEMELER (OFİS)": ["belge","ofis","işlik","rapor","yazanak","tutanak","toplantı","kurul","sunum","slayt","yansı","tablo","çizelge","grafik","çizge","paragraf","bölümce","dipnot","altnot","arşiv","belgelik","doldurmalık","imza","mühür","damga","evrak","yazışma","dilekçe","bütçe","fatura","makbuz","alındı"],
+  "TGİD (HTML)": ["html","web","site","bağlantı","köprü","etiket","tarayıcı","gezgin","alan adı","menü","seçke","düğme","çerçeve","biçim","stil","yazı tipi","simge","altbilgi","üstbilgi","kaydırma","çubuk","sekme","pencere","oturum","çerez","önbellek"],
+  "HAKLILIK (HUKUK)": ["adalet","türe","hukuk","haklılık","yasa","kanun","tüzük","yönetmelik","mahkeme","yargı","yargıç","hakim","savcı","avukat","savunman","dava","duruşma","suç","ceza","yaptırım","beraat","aklanma","tutuklama","gözaltı","sözleşme","bağıt","anlaşma","madde","fıkra","anayasa","temel yasa","vekalet","miras","kalıt","mülkiyet","iyelik","tazminat","ödence","icra","temyiz","itiraz","hüküm","adamek","kişioğlu"],
+  "TOPLUM VE YAŞAM": ["toplum","yaşam","kültür","ekin","sanat","eğitim","öğretim","sağlık","besin","aile","birey","insan","halk","ulus","millet","devlet","siyaset","ekonomi","tutum","ticaret","alışveriş","pazar","ulaşım","trafik","çevre","doğa","kent","şehir","köy","konut","giysi","yemek","spor","oyun","müzik","ezgi","sinema","tiyatro","kitap","betik","gazete","dergi","iletişim","haber"]
+};
+var havuz = [];
 
-function aramaSayaciArtir() {
-fetch('https://counterapi.dev')
-.then(res => res.json())
-.then(data => { document.getElementById('aramaSayisi').innerText = data.count; });
+function duzenle(k) { return String(k || "").toLocaleLowerCase('tr-TR').trim().replace(/\s+/g, " "); }
+function buyukTr(k) { return String(k || "").toLocaleUpperCase('tr-TR').trim().replace(/\s+/g, " "); }
+
+function tekillestirVeSirala(liste) {
+  var gorulen = {};
+  var temiz = [];
+  for (var i = 0; i < liste.length; i++) {
+    var k = liste[i];
+    if (!k || !k.A || !k.B) continue;
+    var aTemiz = buyukTr(k.A);
+    var bTemiz = buyukTr(k.B);
+    var anahtar = duzenle(aTemiz) + "||" + duzenle(bTemiz);
+    if (!gorulen[anahtar]) {
+      gorulen[anahtar] = true;
+      var kayit = { A: aTemiz, B: bTemiz };
+      if (k.K) kayit.K = k.K;
+      temiz.push(kayit);
+    }
+  }
+  temiz.sort(function(x, y) {
+    var fark = x.A.localeCompare(y.A, 'tr-TR');
+    return fark !== 0 ? fark : x.B.localeCompare(y.B, 'tr-TR');
+  });
+  return temiz;
 }
-function aramaSayaciArtir() {
-fetch("https://counterapi.dev")
-.then(function(r) { return r.json(); })
-.then(function(d) {
-var el = document.getElementById("aramaSayisi");
-if (el) el.textContent = d.count;
-})
-.catch(function() {});
+
+function konuTespitEt(kayit) {
+  if (kayit.K) return Array.isArray(kayit.K) ? kayit.K.map(buyukTr) : [buyukTr(kayit.K)];
+  var sozcukler = duzenle(kayit.A + " " + kayit.B).split(/[^a-zçğıöşü0-9]+/);
+  var bulunan = [];
+  for (var konu in KONU_ANAHTARLARI) {
+    var kelimeler = KONU_ANAHTARLARI[konu];
+    for (var i = 0; i < kelimeler.length; i++) {
+      if (sozcukler.indexOf(kelimeler[i]) !== -1) { bulunan.push(konu); break; }
+    }
+  }
+  return bulunan.length > 0 ? bulunan : ["GENEL"];
 }
 
-function sayaclariYukle() {
-fetch("https://counterapi.dev")
-.then(function(r) { return r.json(); })
-.then(function(d) {
-var el = document.getElementById("gezenSayisi");
-if (el) el.textContent = d.count;
-})
-.catch(function() {});
+function satirEkle(hedefAlan, solMetin, solRenk, sagMetin, sagRenk, konuMetni) {
+  var satir = document.createElement("div");
+  satir.style.cssText = "padding:6px 4px;border-bottom:1px solid #9ab8e8;";
+  var s1 = document.createElement("span");
+  s1.style.color = solRenk;
+  s1.textContent = solMetin;
+  var ok = document.createTextNode(" ➔ ");
+  var s2 = document.createElement("span");
+  s2.style.color = sagRenk;
+  s2.textContent = sagMetin;
+  var kSpan = document.createElement("span");
+  kSpan.style.cssText = "font-size:12px;color:#3b5998;";
+  kSpan.textContent = " [" + konuMetni + "]";
+  satir.appendChild(s1);
+  satir.appendChild(ok);
+  satir.appendChild(s2);
+  satir.appendChild(kSpan);
+  hedefAlan.appendChild(satir);
+}
 
-fetch("https://counterapi.dev")
-.then(function(r) { return r.json(); })
-.then(function(d) {
-var el = document.getElementById("aramaSayisi");
-if (el) el.textContent = d.count || 0;
-})
-.catch(function() {});
+function listeGoster(liste, arananKucuk, baslikMetni, baslikRenk) {
+  var sonucAlani = document.getElementById("sonuc");
+  sonucAlani.textContent = "";
+  if (baslikMetni) {
+    var bDiv = document.createElement("div");
+    bDiv.style.cssText = "margin-bottom:6px;font-weight:900;color:" + (baslikRenk || "#1b3668");
+    bDiv.textContent = baslikMetni;
+    sonucAlani.appendChild(bDiv);
+  }
+  for (var i = 0; i < liste.length; i++) {
+    var kayit = liste[i];
+    var kMetin = konuTespitEt(kayit).join(", ");
+    if (arananKucuk && duzenle(kayit.B).indexOf(arananKucuk) !== -1 && duzenle(kayit.A).indexOf(arananKucuk) === -1) {
+      satirEkle(sonucAlani, kayit.B, "#0b6623", kayit.A, "#a61c1c", kMetin);
+    } else {
+      satirEkle(sonucAlani, kayit.A, "#a61c1c", kayit.B, "#0b6623", kMetin);
+    }
+  }
+}
+
+function mesajYaz(metin, renk) {
+  var sonucAlani = document.getElementById("sonuc");
+  sonucAlani.textContent = "";
+  var s = document.createElement("span");
+  s.style.color = renk;
+  s.textContent = metin;
+  sonucAlani.appendChild(s);
+}
+
+function baslat() {
+  var baslangic = (typeof sozluk !== 'undefined' && Array.isArray(sozluk)) ? sozluk : [];
+  havuz = tekillestirVeSirala(baslangic);
+  document.getElementById("toplam").textContent = havuz.length;
+  konuOlustur();
+  abeceOlustur();
+  document.getElementById("ara").focus();
+}
+
+function bul() {
+  var giris = document.getElementById("ara").value, aranan = duzenle(giris);
+  if (!aranan) { mesajYaz("Lütfen aranacak bir sözcük yazınız.", "#a61c1c"); return; }
+  var tam = [], iceren = [];
+  for (var i = 0; i < havuz.length; i++) {
+    var a = duzenle(havuz[i].A), b = duzenle(havuz[i].B);
+    if (a === aranan || b === aranan) tam.push(havuz[i]);
+    else if (a.indexOf(aranan) !== -1 || b.indexOf(aranan) !== -1) iceren.push(havuz[i]);
+  }
+  var liste = tam.concat(iceren);
+  if (liste.length === 0) { mesajYaz("\"" + buyukTr(giris) + "\" sözcüğü bulunamadı.", "#a61c1c"); return; }
+  listeGoster(liste, aranan, "", "");
+}
+
+function baska() {
+  var ara = document.getElementById("ara");
+  ara.value = "";
+  mesajYaz("Kelime yazıp Ara tuşuna basın veya elinizdeki listeyi \"Dosyadan Yükle\" ile aktarın.", "#102a54");
+  ara.focus();
+}
+
+function eklePanelAc() {
+  var p = document.getElementById("eklePanel");
+  p.style.display = (p.style.display === "flex") ? "none" : "flex";
+}
+
+function tekilEkle() {
+  var a = buyukTr(document.getElementById("yeniA").value);
+  var b = buyukTr(document.getElementById("yeniB").value);
+  if (!a || !b) { mesajYaz("Her iki kutuyu da doldurunuz.", "#a61c1c"); return; }
+  var oncekiSayi = havuz.length;
+  havuz = tekillestirVeSirala(havuz.concat([{ A: a, B: b }]));
+  document.getElementById("toplam").textContent = havuz.length;
+  if (havuz.length === oncekiSayi) {
+    mesajYaz("YİNELEME ENGELLENDİ: " + a + " ➔ " + b + " kaydı zaten listede mevcut.", "#a61c1c");
+  } else {
+    document.getElementById("yeniA").value = "";
+    document.getElementById("yeniB").value = "";
+    mesajYaz("EKLENDİ VE ABECE SIRALANDI: " + a + " ➔ " + b, "#0b6623");
+  }
+}
+
+function dosyaYukle(e) {
+  var dosya = e.target.files[0];
+  if (!dosya) return;
+  var okuyucu = new FileReader();
+  okuyucu.onload = function(ev) {
+    try {
+      var icerik = ev.target.result;
+      var bas = icerik.indexOf("["), son = icerik.lastIndexOf("]");
+      if (bas === -1 || son === -1) throw new Error("Liste bulunamadı");
+      var ekListe = (new Function("return " + icerik.slice(bas, son + 1)))();
+      var onceki = havuz.length;
+      havuz = tekillestirVeSirala(havuz.concat(ekListe));
+      var eklenen = havuz.length - onceki;
+      var atlanan = ekListe.length - eklenen;
+      document.getElementById("toplam").textContent = havuz.length;
+      mesajYaz("YÜKLEME TAMAMLANDI: " + eklenen + " yeni kayıt eklendi, " + atlanan + " yineleme engellendi.", "#0b6623");
+    } catch (err) {
+      mesajYaz("Dosya biçimi okunamadı.", "#a61c1c");
+    }
+    e.target.value = "";
+  };
+  okuyucu.readAsText(dosya, "UTF-8");
+}
+
+function dokumAl() {
+  var satirlar = havuz.map(function(k) { return JSON.stringify(k); });
+  var icerik = "const sozluk = [\n" + satirlar.join(",\n") + "\n];\n";
+  var blob = new Blob([icerik], { type: "application/javascript;charset=utf-8" });
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "sozluk.js";
+  a.click();
+}
+
+function konuOlustur() {
+  var kutu = document.getElementById("konular");
+  kutu.textContent = "";
+  var liste = ["BİLİM","YAZILIM","BELGELEMELER (OFİS)","TGİD (HTML)","HAKLILIK (HUKUK)","TOPLUM VE YAŞAM","GENEL"];
+  for (var i = 0; i < liste.length; i++) {
+    var btn = document.createElement("span");
+    btn.className = "konu-btn";
+    btn.textContent = liste[i];
+    btn.onclick = (function(k) { return function() { konuDokum(k); }; })(liste[i]);
+    kutu.appendChild(btn);
+  }
+}
+
+function konuDokum(secilenKonu) {
+  var hedef = buyukTr(secilenKonu), bulunanlar = [];
+  for (var i = 0; i < havuz.length; i++) {
+    if (konuTespitEt(havuz[i]).indexOf(hedef) !== -1) bulunanlar.push(havuz[i]);
+  }
+  listeGoster(bulunanlar, "", secilenKonu + " KONUSU (" + bulunanlar.length + " ADET):", "#1b3668");
+}
+
+function abeceOlustur() {
+  var kutu = document.getElementById("harfler");
+  kutu.textContent = "";
+  for (var i = 0; i < TURK_ABECESI.length; i++) {
+    var h = TURK_ABECESI[i];
+    var btn = document.createElement("span");
+    btn.className = "harf-btn";
+    btn.textContent = h;
+    btn.onclick = (function(harfSec) { return function() { abeceDokum(harfSec); }; })(h);
+    kutu.appendChild(btn);
+  }
+}
+
+function abeceDokum(harf) {
+  var hedef = duzenle(harf), bulunanlar = [];
+  for (var i = 0; i < havuz.length; i++) {
+    var temizA = duzenle(havuz[i].A).replace(/^[^a-zçğıöşüwqx]+/, "");
+    var temizB = duzenle(havuz[i].B).replace(/^[^a-zçğıöşüwqx]+/, "");
+    if (temizA.charAt(0) === hedef || temizB.charAt(0) === hedef) bulunanlar.push(havuz[i]);
+  }
+  if (bulunanlar.length === 0) { mesajYaz("\"" + harf + "\" harfi ile başlayan kayıt bulunamadı.", "#a61c1c"); return; }
+  listeGoster(bulunanlar, hedef, harf + " HARFİ İLE BAŞLAYANLAR (" + bulunanlar.length + " ADET):", "#102a54");
 }
 
 baslat();
-sayaclariYukle();
 </script>
 </body>
 </html>
-
-
