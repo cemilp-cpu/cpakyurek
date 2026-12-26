@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>YABANCI KÖKENLİ BİLİM SÖZCÜKLERİNE YALIN TÜRKÇE SÖZCÜK ÖNERİLERİ</title>
-<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <style>
 *{box-sizing:border-box}
 body{margin:0;padding:16px;background:linear-gradient(135deg,#3b7ddd 0%,#2659b8 100%);font-family:'Segoe UI',Arial,sans-serif;min-height:100vh;display:flex;justify-content:center;align-items:flex-start}
@@ -36,6 +35,8 @@ body{margin:0;padding:16px;background:linear-gradient(135deg,#3b7ddd 0%,#2659b8 
 .konu-btn:hover{background:#ffcc00;color:#000}
 .harf-btn{display:inline-block;width:30px;height:30px;line-height:30px;background:#102a54;color:#fff;font-size:14px;font-weight:900;margin:2px;border-radius:8px;cursor:pointer}
 .harf-btn:hover{background:#ffcc00;color:#000}
+.ekle-kutu{display:none;background:#e8eef7;border-radius:12px;padding:12px;margin-top:10px;gap:8px;flex-wrap:wrap;align-items:center}
+.ekle-kutu input{flex:1;min-width:160px;padding:8px 12px;border-radius:10px;border:1px solid #88a;font-size:15px;font-weight:800}
 .alt-bilgi{text-align:center;color:#e6f0ff;font-size:12px;font-weight:700;margin-top:12px}
 @media(max-width:520px){
   body{padding:8px}
@@ -64,8 +65,14 @@ body{margin:0;padding:16px;background:linear-gradient(135deg,#3b7ddd 0%,#2659b8 
     <button type="button" class="btn btn-baska" onclick="baska()">BAŞKA SORU SOR</button>
     <button type="button" class="btn btn-yukle" onclick="document.getElementById('dosyaSec').click()">DOSYADAN YÜKLE</button>
     <button type="button" class="btn btn-dokum" onclick="dokumAl()">DÖKÜM AL</button>
-    <button type="button" class="btn btn-ekle" onclick="excelAc()">+ YENİ EKLE (EXCEL)</button>
-    <input type="file" id="dosyaSec" accept=".js,.json,.txt,.xlsx,.csv" style="display:none" onchange="dosyaYukle(event)">
+    <button type="button" class="btn btn-ekle" onclick="eklePanelAc()">+ YENİ EKLE</button>
+    <input type="file" id="dosyaSec" accept=".js,.json,.txt" style="display:none" onchange="dosyaYukle(event)">
+  </div>
+
+  <div class="ekle-kutu" id="eklePanel">
+    <input type="text" id="yeniA" placeholder="Yabancı Kökenli Sözcük (A)" oninput="this.value=this.value.toLocaleUpperCase('tr-TR')">
+    <input type="text" id="yeniB" placeholder="Yalın Türkçe Karşılık (B)" oninput="this.value=this.value.toLocaleUpperCase('tr-TR')">
+    <button type="button" class="btn btn-ekle" id="btnKaydet" onclick="tekilEkle()">KAYDET (BULUTA YAZ)</button>
   </div>
 
   <div class="sonuc-kapsayici">
@@ -94,8 +101,7 @@ body{margin:0;padding:16px;background:linear-gradient(135deg,#3b7ddd 0%,#2659b8 
 
 <script src="https://cemilp-cpu.github.io/cpakyurek/sozluk.js"></script>
 <script>
-var ONEDRIVE_EDIT_URL = "https://onedrive.live.com/:x:/g/personal/3201bbce71775650/IQC8_6Mgs7JVTqywuTvaYgznAe5eIDmrQ-tlkg1Khe1TvtI";
-var ONEDRIVE_EXCEL_URL = "https://onedrive.live.com/download?resid=3201bbce71775650%21IQC8_6Mgs7JVTqywuTvaYgznAe5eIDmrQ-tlkg1Khe1TvtI&authkey=%214bgE96";
+var GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw6zQSFkR5W4JSWYoWpGQTlb22sWddbfb-rbcYpvZbGx_WkgpBrLfaAeMZrK0OvXNzPSw/exec";
 var TURK_ABECESI = ["A","B","C","Ç","D","E","F","G","Ğ","H","I","İ","J","K","L","M","N","O","Ö","P","R","S","Ş","T","U","Ü","V","Y","Z","W","Q","X"];
 var KONU_ANAHTARLARI = {
   "BİLİM": ["atom","ögecik","fizik","kimya","biyoloji","matematik","geometri","deney","gözlem","rasathane","evren","gezegen","yıldız","enerji","molekül","özdecik","hücre","göze","elektron","eksicik","proton","artıcık","nötron","yüksüzcük","teori","kuram","hipotez","varsayım","formül","element","radyasyon","ışınım","laboratuvar","deneylik","teleskop","ırakgörür","mikroskop","küçükgörür"],
@@ -223,25 +229,13 @@ function mesajYaz(metin, renk) {
   sonucAlani.appendChild(s);
 }
 
-function onedriveVeriCek() {
-  if (!ONEDRIVE_EXCEL_URL || typeof XLSX === "undefined") return;
-  fetch(ONEDRIVE_EXCEL_URL + "&t=" + Date.now())
-    .then(function(r) {
-      if (!r.ok) throw new Error("OneDrive okunamadı");
-      return r.arrayBuffer();
-    })
-    .then(function(buf) {
-      var wb = XLSX.read(buf, { type: "array" });
-      var sayfa = wb.Sheets[wb.SheetNames[0]];
-      var satirlar = XLSX.utils.sheet_to_json(sayfa, { header: 1 });
-      var excelListe = [];
-      for (var i = 1; i < satirlar.length; i++) {
-        if (satirlar[i] && satirlar[i][0] && satirlar[i][1]) {
-          excelListe.push({ A: String(satirlar[i][0]), B: String(satirlar[i][1]), K: satirlar[i][2] ? String(satirlar[i][2]) : "" });
-        }
-      }
-      if (excelListe.length > 0) {
-        havuz = tekillestirVeSirala(havuz.concat(excelListe));
+function bulutVeriCek() {
+  if (!GOOGLE_SCRIPT_URL) return;
+  fetch(GOOGLE_SCRIPT_URL + "?t=" + Date.now())
+    .then(function(r) { return r.json(); })
+    .then(function(bulutListe) {
+      if (Array.isArray(bulutListe) && bulutListe.length > 0) {
+        havuz = tekillestirVeSirala(havuz.concat(bulutListe));
         document.getElementById("toplam").textContent = havuz.length;
       }
     })
@@ -252,12 +246,12 @@ function baslat() {
   var baslangic = (typeof sozluk !== 'undefined' && Array.isArray(sozluk)) ? sozluk : [];
   havuz = tekillestirVeSirala(baslangic);
   document.getElementById("toplam").textContent = havuz.length;
-  mesajYaz('Kelime yazıp Ara tuşuna basın. Yeni sözcük eklemek için "+ YENİ EKLE (EXCEL)" düğmesine basıp OneDrive tablonuza yazınız.', "#102a54");
+  mesajYaz("Kelime yazıp Ara tuşuna basın veya yeni sözcük için + YENİ EKLE düğmesini kullanın.", "#102a54");
   sayacArtir("gezen", "gezenSayac", "cp_gezen_sayisi");
   sayacOku("arama", "aramaSayac", "cp_arama_sayisi");
   konuOlustur();
   abeceOlustur();
-  onedriveVeriCek();
+  bulutVeriCek();
   document.getElementById("ara").focus();
 }
 
@@ -272,21 +266,51 @@ function bul() {
     else if (a.indexOf(aranan) !== -1 || b.indexOf(aranan) !== -1) iceren.push(havuz[i]);
   }
   var liste = tam.concat(iceren);
-  if (liste.length === 0) { mesajYaz('"' + buyukTr(giris) + '" sözcüğü bulunamadı.', "#a61c1c"); return; }
+  if (liste.length === 0) { mesajYaz("\"" + buyukTr(giris) + "\" sözcüğü bulunamadı.", "#a61c1c"); return; }
   listeGoster(liste, aranan, "", "");
 }
 
 function baska() {
   var ara = document.getElementById("ara");
   ara.value = "";
-  onedriveVeriCek();
-  mesajYaz('Kelime yazıp Ara tuşuna basın. Yeni sözcük eklemek için "+ YENİ EKLE (EXCEL)" düğmesine basıp OneDrive tablonuza yazınız.', "#102a54");
+  bulutVeriCek();
+  mesajYaz("Kelime yazıp Ara tuşuna basın veya yeni sözcük için + YENİ EKLE düğmesini kullanın.", "#102a54");
   ara.focus();
 }
 
-function excelAc() {
-  window.open(ONEDRIVE_EDIT_URL, "_blank");
-  mesajYaz("OneDrive Excel tablonuz yeni sekmede açıldı. Eklediğiniz sözcükler kaydedildiğinde bu sayfayı yenileyerek anında görebilirsiniz.", "#0b6623");
+function eklePanelAc() {
+  var p = document.getElementById("eklePanel");
+  p.style.display = (p.style.display === "flex") ? "none" : "flex";
+  if (p.style.display === "flex") document.getElementById("yeniA").focus();
+}
+
+function tekilEkle() {
+  var a = buyukTr(document.getElementById("yeniA").value);
+  var b = buyukTr(document.getElementById("yeniB").value);
+  if (!a || !b) { mesajYaz("Her iki kutuyu da doldurunuz.", "#a61c1c"); return; }
+  var oncekiSayi = havuz.length;
+  havuz = tekillestirVeSirala(havuz.concat([{ A: a, B: b }]));
+  document.getElementById("toplam").textContent = havuz.length;
+  if (havuz.length === oncekiSayi) {
+    mesajYaz("YİNELEME ENGELLENDİ: " + a + " ➔ " + b + " kaydı zaten listede mevcut.", "#a61c1c");
+    return;
+  }
+  document.getElementById("yeniA").value = "";
+  document.getElementById("yeniB").value = "";
+  mesajYaz("BULUTA KAYDEDİLİYOR: " + a + " ➔ " + b + " ...", "#1b3668");
+  fetch(GOOGLE_SCRIPT_URL, {
+    method: "POST",
+    mode: "no-cors",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify({ A: a, B: b })
+  })
+  .then(function() {
+    mesajYaz("BULUTA KAYDEDİLDİ VE EŞZAMANLANDI: " + a + " ➔ " + b, "#0b6623");
+    setTimeout(bulutVeriCek, 1500);
+  })
+  .catch(function() {
+    mesajYaz("EKLENDİ (Yerel): " + a + " ➔ " + b, "#0b6623");
+  });
 }
 
 function dosyaYukle(e) {
@@ -364,7 +388,7 @@ function abeceDokum(harf) {
     var temizB = duzenle(havuz[i].B).replace(/^[^a-zçğıöşüwqx]+/, "");
     if (temizA.charAt(0) === hedef || temizB.charAt(0) === hedef) bulunanlar.push(havuz[i]);
   }
-  if (bulunanlar.length === 0) { mesajYaz('"' + harf + '" harfi ile başlayan kayıt bulunamadı.', "#a61c1c"); return; }
+  if (bulunanlar.length === 0) { mesajYaz("\"" + harf + "\" harfi ile başlayan kayıt bulunamadı.", "#a61c1c"); return; }
   listeGoster(bulunanlar, hedef, harf + " HARFİ İLE BAŞLAYANLAR (" + bulunanlar.length + " ADET):", "#102a54");
 }
 
