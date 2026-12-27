@@ -441,4 +441,65 @@ function dokumAl() {
   var url = URL.createObjectURL(blob);
   var a = document.createElement("a");
   a.href = url; a.download = "sozluk.js"; a.click();
-  setTimeout(function() { URL.revoke
+  setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
+}
+
+function konuOlustur() {
+  var kutu = document.getElementById("konular");
+  if (!kutu) return;
+  kutu.textContent = "";
+  var liste = ["BİLİM","YAZILIM","BELGELEMELER (OFİS)","TGİD (HTML)","HAKLILIK (HUKUK)","TOPLUM VE YAŞAM","GENEL"];
+  for (var i = 0; i < liste.length; i++) {
+    var btn = document.createElement("span");
+    btn.className = "konu-btn"; btn.textContent = liste[i];
+    btn.onclick = (function(k) { return function() { konuDokum(k); }; })(liste[i]);
+    kutu.appendChild(btn);
+  }
+}
+
+function konuDokum(secilenKonu) {
+  sonGorunum = { tur: "konu", deger: secilenKonu };
+  var hedef = buyukTr(secilenKonu), bulunanlar = [];
+  for (var i = 0; i < havuz.length; i++) {
+    if (konuTespitEt(havuz[i]).indexOf(hedef) !== -1) bulunanlar.push(havuz[i]);
+  }
+  listeGoster(bulunanlar, "", secilenKonu + " KONUSU (" + bulunanlar.length + " ADET):", "#1b3668");
+}
+
+function abeceOlustur() {
+  var kutu = document.getElementById("harfler");
+  if (!kutu) return;
+  kutu.textContent = "";
+  for (var i = 0; i < TURK_ABECESI.length; i++) {
+    var h = TURK_ABECESI[i];
+    var btn = document.createElement("span");
+    btn.className = "harf-btn"; btn.textContent = h;
+    btn.onclick = (function(harfSec) { return function() { abeceDokum(harfSec); }; })(h);
+    kutu.appendChild(btn);
+  }
+}
+
+function abeceDokum(harf) {
+  sonGorunum = { tur: "harf", deger: harf };
+  var hedef = duzenle(harf), bulunanlar = [];
+  for (var i = 0; i < havuz.length; i++) {
+    var temizA = duzenle(havuz[i].A).replace(/^[^a-zçğıöşüwqx]+/, "");
+    var temizB = duzenle(havuz[i].B).replace(/^[^a-zçğıöşüwqx]+/, "");
+    if (temizA.charAt(0) === hedef || temizB.charAt(0) === hedef) bulunanlar.push(havuz[i]);
+  }
+  if (bulunanlar.length === 0) { mesajYaz("\"" + harf + "\" harfi ile başlayan kayıt bulunamadı.", "#a61c1c"); return; }
+  listeGoster(bulunanlar, hedef, harf + " HARFİ İLE BAŞLAYANLAR (" + bulunanlar.length + " ADET):", "#102a54");
+}
+
+window.addEventListener("online", function() { bulutVeriCek(true); });
+window.addEventListener("load", function() {
+  var temel = (typeof sozluk !== 'undefined' && Array.isArray(sozluk)) ? sozluk : [];
+  if (temel.length > 0) {
+    havuz = tekillestirVeSirala(temel.concat(havuz, kuyrukOku()));
+    sayacYaz("toplam", havuz.length);
+  }
+});
+baslat();
+</script>
+</body>
+</html>
