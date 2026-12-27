@@ -59,7 +59,7 @@ body{margin:0;padding:16px;background:linear-gradient(135deg,#3b7ddd 0%,#2659b8 
 
   <div class="arama-satir">
     <div class="arama-kutu">
-      <input type="text" id="ara" placeholder="motor veya döndüren yaz" oninput="this.value=this.value.toLocaleUpperCase('tr-TR')" onkeydown="if(event.key==='Enter'){event.preventDefault();bul();}">
+      <input type="text" id="ara" placeholder="motor veya döndüren yaz" oninput="this.value=this.value.toLocaleLowerCase('tr-TR')" onkeydown="if(event.key==='Enter'){event.preventDefault();bul();}">
       <button type="button" class="btn btn-ara" onclick="bul()">➤ Ara</button>
     </div>
     <button type="button" class="btn btn-baska" onclick="baska()">BAŞKA SORU SOR</button>
@@ -70,8 +70,8 @@ body{margin:0;padding:16px;background:linear-gradient(135deg,#3b7ddd 0%,#2659b8 
   </div>
 
   <div class="ekle-kutu" id="eklePanel">
-    <input type="text" id="yeniA" placeholder="Yabancı Kökenli Sözcük (A)" oninput="this.value=this.value.toLocaleUpperCase('tr-TR')">
-    <input type="text" id="yeniB" placeholder="Yalın Türkçe Karşılık (B)" oninput="this.value=this.value.toLocaleUpperCase('tr-TR')">
+    <input type="text" id="yeniA" placeholder="Yabancı Kökenli Sözcük (A)" oninput="this.value=this.value.toLocaleLowerCase('tr-TR')">
+    <input type="text" id="yeniB" placeholder="Yalın Türkçe Karşılık (B)" oninput="this.value=this.value.toLocaleLowerCase('tr-TR')">
     <button type="button" class="btn btn-ekle" id="btnKaydet" onclick="tekilEkle()">KAYDET (BULUTA YAZ)</button>
   </div>
 
@@ -114,35 +114,36 @@ var KONU_ANAHTARLARI = {
 var havuz = [];
 var SAYAC_ALAN = "cemilp-cpu-cpakyurek";
 
+function duzenle(k) { return String(k || "").toLocaleLowerCase('tr-TR').trim().replace(/\s+/g, " "); }
+function buyukTr(k) { return String(k || "").toLocaleUpperCase('tr-TR').trim().replace(/\s+/g, " "); }
+
+function sayacYaz(elementId, deger) {
+  var el = document.getElementById(elementId);
+  if (el) el.textContent = String(deger);
+}
+
 function sayacArtir(anahtar, elementId, yerelAnahtar) {
   var yerelDeger = (parseInt(localStorage.getItem(yerelAnahtar) || "0", 10) + 1);
-  localStorage.setItem(yerelAnahtar, yerelDeger);
-  document.getElementById(elementId).textContent = yerelDeger;
+  localStorage.setItem(yerelAnahtar, String(yerelDeger));
+  sayacYaz(elementId, yerelDeger);
   fetch("https://api.counterapi.dev/v1/" + SAYAC_ALAN + "/" + anahtar + "/up")
     .then(function(r) { return r.json(); })
     .then(function(d) {
-      if (d && typeof d.count === "number") {
-        document.getElementById(elementId).textContent = d.count;
-      }
+      if (d && typeof d.count === "number") sayacYaz(elementId, d.count);
     })
     .catch(function() {});
 }
 
 function sayacOku(anahtar, elementId, yerelAnahtar) {
   var yerelDeger = parseInt(localStorage.getItem(yerelAnahtar) || "0", 10);
-  document.getElementById(elementId).textContent = yerelDeger;
+  sayacYaz(elementId, yerelDeger);
   fetch("https://api.counterapi.dev/v1/" + SAYAC_ALAN + "/" + anahtar + "/")
     .then(function(r) { return r.json(); })
     .then(function(d) {
-      if (d && typeof d.count === "number") {
-        document.getElementById(elementId).textContent = d.count;
-      }
+      if (d && typeof d.count === "number") sayacYaz(elementId, d.count);
     })
     .catch(function() {});
 }
-
-function duzenle(k) { return String(k || "").toLocaleLowerCase('tr-TR').trim().replace(/\s+/g, " "); }
-function buyukTr(k) { return String(k || "").toLocaleUpperCase('tr-TR').trim().replace(/\s+/g, " "); }
 
 function tekillestirVeSirala(liste) {
   var gorulen = {};
@@ -150,9 +151,9 @@ function tekillestirVeSirala(liste) {
   for (var i = 0; i < liste.length; i++) {
     var k = liste[i];
     if (!k || !k.A || !k.B) continue;
-    var aTemiz = buyukTr(k.A);
-    var bTemiz = buyukTr(k.B);
-    var anahtar = duzenle(aTemiz) + "||" + duzenle(bTemiz);
+    var aTemiz = duzenle(k.A);
+    var bTemiz = duzenle(k.B);
+    var anahtar = aTemiz + "||" + bTemiz;
     if (!gorulen[anahtar]) {
       gorulen[anahtar] = true;
       var kayit = { A: aTemiz, B: bTemiz };
@@ -202,6 +203,7 @@ function satirEkle(hedefAlan, solMetin, solRenk, sagMetin, sagRenk, konuMetni) {
 
 function listeGoster(liste, arananKucuk, baslikMetni, baslikRenk) {
   var sonucAlani = document.getElementById("sonuc");
+  if (!sonucAlani) return;
   sonucAlani.textContent = "";
   if (baslikMetni) {
     var bDiv = document.createElement("div");
@@ -222,6 +224,7 @@ function listeGoster(liste, arananKucuk, baslikMetni, baslikRenk) {
 
 function mesajYaz(metin, renk) {
   var sonucAlani = document.getElementById("sonuc");
+  if (!sonucAlani) return;
   sonucAlani.textContent = "";
   var s = document.createElement("span");
   s.style.color = renk;
@@ -235,8 +238,9 @@ function bulutVeriCek() {
     .then(function(r) { return r.json(); })
     .then(function(bulutListe) {
       if (Array.isArray(bulutListe) && bulutListe.length > 0) {
-        havuz = tekillestirVeSirala(havuz.concat(bulutListe));
-        document.getElementById("toplam").textContent = havuz.length;
+        var temel = (typeof sozluk !== 'undefined' && Array.isArray(sozluk)) ? sozluk : [];
+        havuz = tekillestirVeSirala(temel.concat(bulutListe, havuz));
+        sayacYaz("toplam", havuz.length);
       }
     })
     .catch(function() {});
@@ -245,14 +249,15 @@ function bulutVeriCek() {
 function baslat() {
   var baslangic = (typeof sozluk !== 'undefined' && Array.isArray(sozluk)) ? sozluk : [];
   havuz = tekillestirVeSirala(baslangic);
-  document.getElementById("toplam").textContent = havuz.length;
-  mesajYaz("Kelime yazıp Ara tuşuna basın veya yeni sözcük için + YENİ EKLE düğmesini kullanın.", "#102a54");
+  sayacYaz("toplam", havuz.length);
+  mesajYaz("Sözcük yazıp Ara düğmesine basın veya yeni çift için + YENİ EKLE düğmesini kullanın.", "#102a54");
   sayacArtir("gezen", "gezenSayac", "cp_gezen_sayisi");
   sayacOku("arama", "aramaSayac", "cp_arama_sayisi");
   konuOlustur();
   abeceOlustur();
   bulutVeriCek();
-  document.getElementById("ara").focus();
+  var ara = document.getElementById("ara");
+  if (ara) ara.focus();
 }
 
 function bul() {
@@ -266,7 +271,7 @@ function bul() {
     else if (a.indexOf(aranan) !== -1 || b.indexOf(aranan) !== -1) iceren.push(havuz[i]);
   }
   var liste = tam.concat(iceren);
-  if (liste.length === 0) { mesajYaz("\"" + buyukTr(giris) + "\" sözcüğü bulunamadı.", "#a61c1c"); return; }
+  if (liste.length === 0) { mesajYaz("\"" + aranan + "\" sözcüğü bulunamadı.", "#a61c1c"); return; }
   listeGoster(liste, aranan, "", "");
 }
 
@@ -274,7 +279,7 @@ function baska() {
   var ara = document.getElementById("ara");
   ara.value = "";
   bulutVeriCek();
-  mesajYaz("Kelime yazıp Ara tuşuna basın veya yeni sözcük için + YENİ EKLE düğmesini kullanın.", "#102a54");
+  mesajYaz("Sözcük yazıp Ara düğmesine basın veya yeni çift için + YENİ EKLE düğmesini kullanın.", "#102a54");
   ara.focus();
 }
 
@@ -285,12 +290,12 @@ function eklePanelAc() {
 }
 
 function tekilEkle() {
-  var a = buyukTr(document.getElementById("yeniA").value);
-  var b = buyukTr(document.getElementById("yeniB").value);
+  var a = duzenle(document.getElementById("yeniA").value);
+  var b = duzenle(document.getElementById("yeniB").value);
   if (!a || !b) { mesajYaz("Her iki kutuyu da doldurunuz.", "#a61c1c"); return; }
   var oncekiSayi = havuz.length;
   havuz = tekillestirVeSirala(havuz.concat([{ A: a, B: b }]));
-  document.getElementById("toplam").textContent = havuz.length;
+  sayacYaz("toplam", havuz.length);
   if (havuz.length === oncekiSayi) {
     mesajYaz("YİNELEME ENGELLENDİ: " + a + " ➔ " + b + " kaydı zaten listede mevcut.", "#a61c1c");
     return;
@@ -319,15 +324,33 @@ function dosyaYukle(e) {
   var okuyucu = new FileReader();
   okuyucu.onload = function(ev) {
     try {
-      var icerik = ev.target.result;
+      var icerik = String(ev.target.result || "");
       var bas = icerik.indexOf("["), son = icerik.lastIndexOf("]");
       if (bas === -1 || son === -1) throw new Error("Liste bulunamadı");
-      var ekListe = (new Function("return " + icerik.slice(bas, son + 1)))();
+
+      var hamDizi = icerik.slice(bas, son + 1);
+      var temizDizi = hamDizi
+        .replace(/\/\*[\s\S]*?\*\//g, "")
+        .replace(/(^|[^:])\/\/.*$/gm, "$1")
+        .replace(/,\s*([\]}])/g, "$1");
+
+      var ekListe;
+      try {
+        ekListe = JSON.parse(temizDizi);
+      } catch (jsonErr) {
+        var tekTirnakli = temizDizi.replace(/'([^'\\]*(?:\\.[^'\\]*)*)'/g, function(_, ic) {
+          return '"' + ic.replace(/"/g, '\\"') + '"';
+        });
+        ekListe = JSON.parse(tekTirnakli);
+      }
+
+      if (!Array.isArray(ekListe)) throw new Error("Dizi değil");
+
       var onceki = havuz.length;
       havuz = tekillestirVeSirala(havuz.concat(ekListe));
       var eklenen = havuz.length - onceki;
       var atlanan = ekListe.length - eklenen;
-      document.getElementById("toplam").textContent = havuz.length;
+      sayacYaz("toplam", havuz.length);
       mesajYaz("YÜKLEME TAMAMLANDI: " + eklenen + " yeni kayıt eklendi, " + atlanan + " yineleme engellendi.", "#0b6623");
     } catch (err) {
       mesajYaz("Dosya biçimi okunamadı.", "#a61c1c");
@@ -341,14 +364,17 @@ function dokumAl() {
   var satirlar = havuz.map(function(k) { return JSON.stringify(k); });
   var icerik = "const sozluk = [\n" + satirlar.join(",\n") + "\n];\n";
   var blob = new Blob([icerik], { type: "application/javascript;charset=utf-8" });
+  var url = URL.createObjectURL(blob);
   var a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
+  a.href = url;
   a.download = "sozluk.js";
   a.click();
+  setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
 }
 
 function konuOlustur() {
   var kutu = document.getElementById("konular");
+  if (!kutu) return;
   kutu.textContent = "";
   var liste = ["BİLİM","YAZILIM","BELGELEMELER (OFİS)","TGİD (HTML)","HAKLILIK (HUKUK)","TOPLUM VE YAŞAM","GENEL"];
   for (var i = 0; i < liste.length; i++) {
@@ -370,6 +396,7 @@ function konuDokum(secilenKonu) {
 
 function abeceOlustur() {
   var kutu = document.getElementById("harfler");
+  if (!kutu) return;
   kutu.textContent = "";
   for (var i = 0; i < TURK_ABECESI.length; i++) {
     var h = TURK_ABECESI[i];
