@@ -102,6 +102,7 @@ body{margin:0;padding:16px;background:linear-gradient(135deg,#3b7ddd 0%,#2659b8 
 <script src="https://cemilp-cpu.github.io/cpakyurek/sozluk.js"></script>
 <script>
 var GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw6zQSFkR5W4JSWYoWpGQTlb22sWddbfb-rbcYpvZbGx_WkgpBrLfaAeMZrK0OvXNzPSw/exec";
+var KUYRUK_ANAHTAR = "cp_bulut_kuyrugu_v1";
 var TURK_ABECESI = ["A","B","C","Ç","D","E","F","G","Ğ","H","I","İ","J","K","L","M","N","O","Ö","P","R","S","Ş","T","U","Ü","V","Y","Z","W","Q","X"];
 var KONU_ANAHTARLARI = {
   "BİLİM": ["atom","ögecik","fizik","kimya","biyoloji","matematik","geometri","deney","gözlem","rasathane","evren","gezegen","yıldız","enerji","molekül","özdecik","hücre","göze","elektron","eksicik","proton","artıcık","nötron","yüksüzcük","teori","kuram","hipotez","varsayım","formül","element","radyasyon","ışınım","laboratuvar","deneylik","teleskop","ırakgörür","mikroskop","küçükgörür"],
@@ -116,10 +117,46 @@ var SAYAC_ALAN = "cemilp-cpu-cpakyurek";
 
 function duzenle(k) { return String(k || "").toLocaleLowerCase('tr-TR').trim().replace(/\s+/g, " "); }
 function buyukTr(k) { return String(k || "").toLocaleUpperCase('tr-TR').trim().replace(/\s+/g, " "); }
+function sayacYaz(id, d) { var el = document.getElementById(id); if (el) el.textContent = String(d); }
 
-function sayacYaz(elementId, deger) {
-  var el = document.getElementById(elementId);
-  if (el) el.textContent = String(deger);
+function kuyrukOku() {
+  try { var raw = JSON.parse(localStorage.getItem(KUYRUK_ANAHTAR) || "[]"); return Array.isArray(raw) ? raw : []; }
+  catch (e) { return []; }
+}
+function kuyrukYaz(liste) {
+  try { localStorage.setItem(KUYRUK_ANAHTAR, JSON.stringify(liste)); } catch (e) {}
+}
+function kuyrugaEkle(kayit) {
+  var q = kuyrukOku();
+  var key = duzenle(kayit.A) + "||" + duzenle(kayit.B);
+  if (!q.some(function(x) { return duzenle(x.A) + "||" + duzenle(x.B) === key; })) {
+    q.push({ A: duzenle(kayit.A), B: duzenle(kayit.B) });
+    kuyrukYaz(q);
+  }
+}
+
+function bulutaGonder(kayit) {
+  return fetch(GOOGLE_SCRIPT_URL, {
+    method: "POST",
+    mode: "no-cors",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify({ A: kayit.A, B: kayit.B })
+  });
+}
+
+function kuyruguEszamanla() {
+  var q = kuyrukOku();
+  if (!GOOGLE_SCRIPT_URL || q.length === 0) return Promise.resolve();
+  return q.reduce(function(zincir, item) {
+    return zincir.then(function() {
+      return bulutaGonder(item).then(function() {
+        var kalan = kuyrukOku().filter(function(x) {
+          return !(duzenle(x.A) === duzenle(item.A) && duzenle(x.B) === duzenle(item.B));
+        });
+        kuyrukYaz(kalan);
+      });
+    });
+  }, Promise.resolve()).catch(function() {});
 }
 
 function sayacArtir(anahtar, elementId, yerelAnahtar) {
@@ -128,9 +165,7 @@ function sayacArtir(anahtar, elementId, yerelAnahtar) {
   sayacYaz(elementId, yerelDeger);
   fetch("https://api.counterapi.dev/v1/" + SAYAC_ALAN + "/" + anahtar + "/up")
     .then(function(r) { return r.json(); })
-    .then(function(d) {
-      if (d && typeof d.count === "number") sayacYaz(elementId, d.count);
-    })
+    .then(function(d) { if (d && typeof d.count === "number") sayacYaz(elementId, d.count); })
     .catch(function() {});
 }
 
@@ -139,9 +174,7 @@ function sayacOku(anahtar, elementId, yerelAnahtar) {
   sayacYaz(elementId, yerelDeger);
   fetch("https://api.counterapi.dev/v1/" + SAYAC_ALAN + "/" + anahtar + "/")
     .then(function(r) { return r.json(); })
-    .then(function(d) {
-      if (d && typeof d.count === "number") sayacYaz(elementId, d.count);
-    })
+    .then(function(d) { if (d && typeof d.count === "number") sayacYaz(elementId, d.count); })
     .catch(function() {});
 }
 
@@ -151,8 +184,7 @@ function tekillestirVeSirala(liste) {
   for (var i = 0; i < liste.length; i++) {
     var k = liste[i];
     if (!k || !k.A || !k.B) continue;
-    var aTemiz = duzenle(k.A);
-    var bTemiz = duzenle(k.B);
+    var aTemiz = duzenle(k.A), bTemiz = duzenle(k.B);
     var anahtar = aTemiz + "||" + bTemiz;
     if (!gorulen[anahtar]) {
       gorulen[anahtar] = true;
@@ -184,20 +216,11 @@ function konuTespitEt(kayit) {
 function satirEkle(hedefAlan, solMetin, solRenk, sagMetin, sagRenk, konuMetni) {
   var satir = document.createElement("div");
   satir.style.cssText = "padding:6px 4px;border-bottom:1px solid #9ab8e8;";
-  var s1 = document.createElement("span");
-  s1.style.color = solRenk;
-  s1.textContent = solMetin;
+  var s1 = document.createElement("span"); s1.style.color = solRenk; s1.textContent = solMetin;
   var ok = document.createTextNode(" ➔ ");
-  var s2 = document.createElement("span");
-  s2.style.color = sagRenk;
-  s2.textContent = sagMetin;
-  var kSpan = document.createElement("span");
-  kSpan.style.cssText = "font-size:12px;color:#3b5998;";
-  kSpan.textContent = " [" + konuMetni + "]";
-  satir.appendChild(s1);
-  satir.appendChild(ok);
-  satir.appendChild(s2);
-  satir.appendChild(kSpan);
+  var s2 = document.createElement("span"); s2.style.color = sagRenk; s2.textContent = sagMetin;
+  var kSpan = document.createElement("span"); kSpan.style.cssText = "font-size:12px;color:#3b5998;"; kSpan.textContent = " [" + konuMetni + "]";
+  satir.appendChild(s1); satir.appendChild(ok); satir.appendChild(s2); satir.appendChild(kSpan);
   hedefAlan.appendChild(satir);
 }
 
@@ -212,8 +235,7 @@ function listeGoster(liste, arananKucuk, baslikMetni, baslikRenk) {
     sonucAlani.appendChild(bDiv);
   }
   for (var i = 0; i < liste.length; i++) {
-    var kayit = liste[i];
-    var kMetin = konuTespitEt(kayit).join(", ");
+    var kayit = liste[i], kMetin = konuTespitEt(kayit).join(", ");
     if (arananKucuk && duzenle(kayit.B).indexOf(arananKucuk) !== -1 && duzenle(kayit.A).indexOf(arananKucuk) === -1) {
       satirEkle(sonucAlani, kayit.B, "#0b6623", kayit.A, "#a61c1c", kMetin);
     } else {
@@ -226,29 +248,29 @@ function mesajYaz(metin, renk) {
   var sonucAlani = document.getElementById("sonuc");
   if (!sonucAlani) return;
   sonucAlani.textContent = "";
-  var s = document.createElement("span");
-  s.style.color = renk;
-  s.textContent = metin;
+  var s = document.createElement("span"); s.style.color = renk; s.textContent = metin;
   sonucAlani.appendChild(s);
 }
 
 function bulutVeriCek() {
   if (!GOOGLE_SCRIPT_URL) return;
-  fetch(GOOGLE_SCRIPT_URL + "?t=" + Date.now())
-    .then(function(r) { return r.json(); })
-    .then(function(bulutListe) {
-      if (Array.isArray(bulutListe) && bulutListe.length > 0) {
-        var temel = (typeof sozluk !== 'undefined' && Array.isArray(sozluk)) ? sozluk : [];
-        havuz = tekillestirVeSirala(temel.concat(bulutListe, havuz));
-        sayacYaz("toplam", havuz.length);
-      }
-    })
-    .catch(function() {});
+  kuyruguEszamanla().then(function() {
+    return fetch(GOOGLE_SCRIPT_URL + "?t=" + Date.now());
+  })
+  .then(function(r) { return r.json(); })
+  .then(function(bulutListe) {
+    if (Array.isArray(bulutListe) && bulutListe.length > 0) {
+      var temel = (typeof sozluk !== 'undefined' && Array.isArray(sozluk)) ? sozluk : [];
+      havuz = tekillestirVeSirala(temel.concat(bulutListe, havuz, kuyrukOku()));
+      sayacYaz("toplam", havuz.length);
+    }
+  })
+  .catch(function() {});
 }
 
 function baslat() {
   var baslangic = (typeof sozluk !== 'undefined' && Array.isArray(sozluk)) ? sozluk : [];
-  havuz = tekillestirVeSirala(baslangic);
+  havuz = tekillestirVeSirala(baslangic.concat(kuyrukOku()));
   sayacYaz("toplam", havuz.length);
   mesajYaz("Sözcük yazıp Ara düğmesine basın veya yeni çift için + YENİ EKLE düğmesini kullanın.", "#102a54");
   sayacArtir("gezen", "gezenSayac", "cp_gezen_sayisi");
@@ -294,27 +316,24 @@ function tekilEkle() {
   var b = duzenle(document.getElementById("yeniB").value);
   if (!a || !b) { mesajYaz("Her iki kutuyu da doldurunuz.", "#a61c1c"); return; }
   var oncekiSayi = havuz.length;
-  havuz = tekillestirVeSirala(havuz.concat([{ A: a, B: b }]));
+  var yeniKayit = { A: a, B: b };
+  havuz = tekillestirVeSirala(havuz.concat([yeniKayit]));
   sayacYaz("toplam", havuz.length);
   if (havuz.length === oncekiSayi) {
     mesajYaz("YİNELEME ENGELLENDİ: " + a + " ➔ " + b + " kaydı zaten listede mevcut.", "#a61c1c");
     return;
   }
+  kuyrugaEkle(yeniKayit);
   document.getElementById("yeniA").value = "";
   document.getElementById("yeniB").value = "";
   mesajYaz("BULUTA KAYDEDİLİYOR: " + a + " ➔ " + b + " ...", "#1b3668");
-  fetch(GOOGLE_SCRIPT_URL, {
-    method: "POST",
-    mode: "no-cors",
-    headers: { "Content-Type": "text/plain;charset=utf-8" },
-    body: JSON.stringify({ A: a, B: b })
-  })
-  .then(function() {
+  bulutaGonder(yeniKayit).then(function() {
+    var kalan = kuyrukOku().filter(function(x) { return !(duzenle(x.A) === a && duzenle(x.B) === b); });
+    kuyrukYaz(kalan);
     mesajYaz("BULUTA KAYDEDİLDİ VE EŞZAMANLANDI: " + a + " ➔ " + b, "#0b6623");
     setTimeout(bulutVeriCek, 1500);
-  })
-  .catch(function() {
-    mesajYaz("EKLENDİ (Yerel): " + a + " ➔ " + b, "#0b6623");
+  }).catch(function() {
+    mesajYaz("KUYRUKTA BEKLİYOR (Yerel korundu): " + a + " ➔ " + b, "#1b3668");
   });
 }
 
@@ -327,31 +346,34 @@ function dosyaYukle(e) {
       var icerik = String(ev.target.result || "");
       var bas = icerik.indexOf("["), son = icerik.lastIndexOf("]");
       if (bas === -1 || son === -1) throw new Error("Liste bulunamadı");
-
-      var hamDizi = icerik.slice(bas, son + 1);
-      var temizDizi = hamDizi
+      var hamDizi = icerik.slice(bas, son + 1)
         .replace(/\/\*[\s\S]*?\*\//g, "")
         .replace(/(^|[^:])\/\/.*$/gm, "$1")
         .replace(/,\s*([\]}])/g, "$1");
-
       var ekListe;
-      try {
-        ekListe = JSON.parse(temizDizi);
-      } catch (jsonErr) {
-        var tekTirnakli = temizDizi.replace(/'([^'\\]*(?:\\.[^'\\]*)*)'/g, function(_, ic) {
+      try { ekListe = JSON.parse(hamDizi); }
+      catch (jsonErr) {
+        ekListe = JSON.parse(hamDizi.replace(/'([^'\\]*(?:\\.[^'\\]*)*)'/g, function(_, ic) {
           return '"' + ic.replace(/"/g, '\\"') + '"';
-        });
-        ekListe = JSON.parse(tekTirnakli);
+        }));
       }
-
       if (!Array.isArray(ekListe)) throw new Error("Dizi değil");
-
       var onceki = havuz.length;
+      var oncekiMap = {};
+      havuz.forEach(function(k) { oncekiMap[duzenle(k.A) + "||" + duzenle(k.B)] = true; });
       havuz = tekillestirVeSirala(havuz.concat(ekListe));
       var eklenen = havuz.length - onceki;
-      var atlanan = ekListe.length - eklenen;
+      ekListe.forEach(function(k) {
+        if (!k || !k.A || !k.B) return;
+        var key = duzenle(k.A) + "||" + duzenle(k.B);
+        if (!oncekiMap[key]) {
+          var kayit = { A: duzenle(k.A), B: duzenle(k.B) };
+          kuyrugaEkle(kayit);
+          bulutaGonder(kayit).catch(function() {});
+        }
+      });
       sayacYaz("toplam", havuz.length);
-      mesajYaz("YÜKLEME TAMAMLANDI: " + eklenen + " yeni kayıt eklendi, " + atlanan + " yineleme engellendi.", "#0b6623");
+      mesajYaz("YÜKLEME VE EŞZAMANLAMA TAMAMLANDI: " + eklenen + " yeni kayıt eklendi.", "#0b6623");
     } catch (err) {
       mesajYaz("Dosya biçimi okunamadı.", "#a61c1c");
     }
@@ -366,9 +388,7 @@ function dokumAl() {
   var blob = new Blob([icerik], { type: "application/javascript;charset=utf-8" });
   var url = URL.createObjectURL(blob);
   var a = document.createElement("a");
-  a.href = url;
-  a.download = "sozluk.js";
-  a.click();
+  a.href = url; a.download = "sozluk.js"; a.click();
   setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
 }
 
@@ -379,8 +399,7 @@ function konuOlustur() {
   var liste = ["BİLİM","YAZILIM","BELGELEMELER (OFİS)","TGİD (HTML)","HAKLILIK (HUKUK)","TOPLUM VE YAŞAM","GENEL"];
   for (var i = 0; i < liste.length; i++) {
     var btn = document.createElement("span");
-    btn.className = "konu-btn";
-    btn.textContent = liste[i];
+    btn.className = "konu-btn"; btn.textContent = liste[i];
     btn.onclick = (function(k) { return function() { konuDokum(k); }; })(liste[i]);
     kutu.appendChild(btn);
   }
@@ -401,8 +420,7 @@ function abeceOlustur() {
   for (var i = 0; i < TURK_ABECESI.length; i++) {
     var h = TURK_ABECESI[i];
     var btn = document.createElement("span");
-    btn.className = "harf-btn";
-    btn.textContent = h;
+    btn.className = "harf-btn"; btn.textContent = h;
     btn.onclick = (function(harfSec) { return function() { abeceDokum(harfSec); }; })(h);
     kutu.appendChild(btn);
   }
@@ -419,6 +437,7 @@ function abeceDokum(harf) {
   listeGoster(bulunanlar, hedef, harf + " HARFİ İLE BAŞLAYANLAR (" + bulunanlar.length + " ADET):", "#102a54");
 }
 
+window.addEventListener("online", function() { bulutVeriCek(); });
 baslat();
 </script>
 </body>
