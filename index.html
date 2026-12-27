@@ -114,6 +114,9 @@ var KONU_ANAHTARLARI = {
 };
 var havuz = [];
 var SAYAC_ALAN = "cemilp-cpu-cpakyurek";
+var sonGorunum = { tur: "mesaj", deger: "" };
+var eszamanlamaSuruyor = false;
+var eszamanlamaBekliyor = false;
 
 function duzenle(k) { return String(k || "").toLocaleLowerCase('tr-TR').trim().replace(/\s+/g, " "); }
 function buyukTr(k) { return String(k || "").toLocaleUpperCase('tr-TR').trim().replace(/\s+/g, " "); }
@@ -128,35 +131,51 @@ function kuyrukYaz(liste) {
 }
 function kuyrugaEkle(kayit) {
   var q = kuyrukOku();
-  var key = duzenle(kayit.A) + "||" + duzenle(kayit.B);
+  var a = duzenle(kayit.A), b = duzenle(kayit.B);
+  var key = a + "||" + b;
   if (!q.some(function(x) { return duzenle(x.A) + "||" + duzenle(x.B) === key; })) {
-    q.push({ A: duzenle(kayit.A), B: duzenle(kayit.B) });
+    q.push({ A: a, B: b });
     kuyrukYaz(q);
   }
 }
 
 function bulutaGonder(kayit) {
+  var payload = JSON.stringify({ A: duzenle(kayit.A), B: duzenle(kayit.B) });
   return fetch(GOOGLE_SCRIPT_URL, {
     method: "POST",
-    mode: "no-cors",
     headers: { "Content-Type": "text/plain;charset=utf-8" },
-    body: JSON.stringify({ A: kayit.A, B: kayit.B })
+    body: payload
+  }).then(function(r) {
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    return r.text().catch(function() { return ""; });
+  }).catch(function() {
+    return fetch(GOOGLE_SCRIPT_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: payload
+    }).then(function() { return "no-cors"; });
   });
 }
 
 function kuyruguEszamanla() {
   var q = kuyrukOku();
-  if (!GOOGLE_SCRIPT_URL || q.length === 0) return Promise.resolve();
+  if (!GOOGLE_SCRIPT_URL || q.length === 0 || !navigator.onLine) return Promise.resolve(false);
   return q.reduce(function(zincir, item) {
-    return zincir.then(function() {
-      return bulutaGonder(item).then(function() {
-        var kalan = kuyrukOku().filter(function(x) {
-          return !(duzenle(x.A) === duzenle(item.A) && duzenle(x.B) === duzenle(item.B));
-        });
-        kuyrukYaz(kalan);
+    return zincir.then(function(ok) {
+      return bulutaGonder(item).then(function(durum) {
+        if (durum !== "no-cors") {
+          var kalan = kuyrukOku().filter(function(x) {
+            return !(duzenle(x.A) === duzenle(item.A) && duzenle(x.B) === duzenle(item.B));
+          });
+          kuyrukYaz(kalan);
+        }
+        return true;
+      }).catch(function() {
+        return ok;
       });
     });
-  }, Promise.resolve()).catch(function() {});
+  }, Promise.resolve(false));
 }
 
 function sayacArtir(anahtar, elementId, yerelAnahtar) {
@@ -252,20 +271,43 @@ function mesajYaz(metin, renk) {
   sonucAlani.appendChild(s);
 }
 
-function bulutVeriCek() {
-  if (!GOOGLE_SCRIPT_URL) return;
-  kuyruguEszamanla().then(function() {
-    return fetch(GOOGLE_SCRIPT_URL + "?t=" + Date.now());
-  })
-  .then(function(r) { return r.json(); })
-  .then(function(bulutListe) {
+function gorunumuYenile() {
+  if (sonGorunum.tur === "arama" && sonGorunum.deger) bul(true);
+  else if (sonGorunum.tur === "konu" && sonGorunum.deger) konuDokum(sonGorunum.deger);
+  else if (sonGorunum.tur === "harf" && sonGorunum.deger) abeceDokum(sonGorunum.deger);
+}
+
+function bulutVeriCek(yenileGorunum) {
+  if (!GOOGLE_SCRIPT_URL) return Promise.resolve();
+  if (eszamanlamaSuruyor) { eszamanlamaBekliyor = true; return Promise.resolve(); }
+  eszamanlamaSuruyor = true;
+  return kuyruguEszamanla().then(function() {
+    if (!navigator.onLine) return null;
+    return fetch(GOOGLE_SCRIPT_URL + "?t=" + Date.now(), { cache: "no-store" })
+      .then(function(r) { return r.json(); });
+  }).then(function(bulutListe) {
     if (Array.isArray(bulutListe) && bulutListe.length > 0) {
       var temel = (typeof sozluk !== 'undefined' && Array.isArray(sozluk)) ? sozluk : [];
+      var oncekiToplam = havuz.length;
       havuz = tekillestirVeSirala(temel.concat(bulutListe, havuz, kuyrukOku()));
       sayacYaz("toplam", havuz.length);
+      var bulutAnahtar = {};
+      bulutListe.forEach(function(k) {
+        if (k && k.A && k.B) bulutAnahtar[duzenle(k.A) + "||" + duzenle(k.B)] = true;
+      });
+      var kalanKuyruk = kuyrukOku().filter(function(x) {
+        return !bulutAnahtar[duzenle(x.A) + "||" + duzenle(x.B)];
+      });
+      kuyrukYaz(kalanKuyruk);
+      if (yenileGorunum && havuz.length !== oncekiToplam) gorunumuYenile();
     }
-  })
-  .catch(function() {});
+  }).catch(function() {}).finally(function() {
+    eszamanlamaSuruyor = false;
+    if (eszamanlamaBekliyor) {
+      eszamanlamaBekliyor = false;
+      bulutVeriCek(true);
+    }
+  });
 }
 
 function baslat() {
@@ -277,15 +319,16 @@ function baslat() {
   sayacOku("arama", "aramaSayac", "cp_arama_sayisi");
   konuOlustur();
   abeceOlustur();
-  bulutVeriCek();
+  bulutVeriCek(true);
   var ara = document.getElementById("ara");
   if (ara) ara.focus();
 }
 
-function bul() {
+function bul(sessiz) {
   var giris = document.getElementById("ara").value, aranan = duzenle(giris);
   if (!aranan) { mesajYaz("Lütfen aranacak bir sözcük yazınız.", "#a61c1c"); return; }
-  sayacArtir("arama", "aramaSayac", "cp_arama_sayisi");
+  sonGorunum = { tur: "arama", deger: aranan };
+  if (!sessiz) sayacArtir("arama", "aramaSayac", "cp_arama_sayisi");
   var tam = [], iceren = [];
   for (var i = 0; i < havuz.length; i++) {
     var a = duzenle(havuz[i].A), b = duzenle(havuz[i].B);
@@ -300,7 +343,8 @@ function bul() {
 function baska() {
   var ara = document.getElementById("ara");
   ara.value = "";
-  bulutVeriCek();
+  sonGorunum = { tur: "mesaj", deger: "" };
+  bulutVeriCek(false);
   mesajYaz("Sözcük yazıp Ara düğmesine basın veya yeni çift için + YENİ EKLE düğmesini kullanın.", "#102a54");
   ara.focus();
 }
@@ -327,11 +371,13 @@ function tekilEkle() {
   document.getElementById("yeniA").value = "";
   document.getElementById("yeniB").value = "";
   mesajYaz("BULUTA KAYDEDİLİYOR: " + a + " ➔ " + b + " ...", "#1b3668");
-  bulutaGonder(yeniKayit).then(function() {
-    var kalan = kuyrukOku().filter(function(x) { return !(duzenle(x.A) === a && duzenle(x.B) === b); });
-    kuyrukYaz(kalan);
+  bulutaGonder(yeniKayit).then(function(durum) {
+    if (durum !== "no-cors") {
+      var kalan = kuyrukOku().filter(function(x) { return !(duzenle(x.A) === a && duzenle(x.B) === b); });
+      kuyrukYaz(kalan);
+    }
     mesajYaz("BULUTA KAYDEDİLDİ VE EŞZAMANLANDI: " + a + " ➔ " + b, "#0b6623");
-    setTimeout(bulutVeriCek, 1500);
+    setTimeout(function() { bulutVeriCek(true); }, 1500);
   }).catch(function() {
     mesajYaz("KUYRUKTA BEKLİYOR (Yerel korundu): " + a + " ➔ " + b, "#1b3668");
   });
@@ -363,17 +409,23 @@ function dosyaYukle(e) {
       havuz.forEach(function(k) { oncekiMap[duzenle(k.A) + "||" + duzenle(k.B)] = true; });
       havuz = tekillestirVeSirala(havuz.concat(ekListe));
       var eklenen = havuz.length - onceki;
+      var yeniKayitlar = [];
       ekListe.forEach(function(k) {
         if (!k || !k.A || !k.B) return;
         var key = duzenle(k.A) + "||" + duzenle(k.B);
         if (!oncekiMap[key]) {
           var kayit = { A: duzenle(k.A), B: duzenle(k.B) };
           kuyrugaEkle(kayit);
-          bulutaGonder(kayit).catch(function() {});
+          yeniKayitlar.push(kayit);
         }
       });
       sayacYaz("toplam", havuz.length);
       mesajYaz("YÜKLEME VE EŞZAMANLAMA TAMAMLANDI: " + eklenen + " yeni kayıt eklendi.", "#0b6623");
+      yeniKayitlar.reduce(function(zincir, kayit) {
+        return zincir.then(function() { return bulutaGonder(kayit).catch(function() {}); });
+      }, Promise.resolve()).then(function() {
+        setTimeout(function() { bulutVeriCek(true); }, 1500);
+      });
     } catch (err) {
       mesajYaz("Dosya biçimi okunamadı.", "#a61c1c");
     }
@@ -389,56 +441,4 @@ function dokumAl() {
   var url = URL.createObjectURL(blob);
   var a = document.createElement("a");
   a.href = url; a.download = "sozluk.js"; a.click();
-  setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
-}
-
-function konuOlustur() {
-  var kutu = document.getElementById("konular");
-  if (!kutu) return;
-  kutu.textContent = "";
-  var liste = ["BİLİM","YAZILIM","BELGELEMELER (OFİS)","TGİD (HTML)","HAKLILIK (HUKUK)","TOPLUM VE YAŞAM","GENEL"];
-  for (var i = 0; i < liste.length; i++) {
-    var btn = document.createElement("span");
-    btn.className = "konu-btn"; btn.textContent = liste[i];
-    btn.onclick = (function(k) { return function() { konuDokum(k); }; })(liste[i]);
-    kutu.appendChild(btn);
-  }
-}
-
-function konuDokum(secilenKonu) {
-  var hedef = buyukTr(secilenKonu), bulunanlar = [];
-  for (var i = 0; i < havuz.length; i++) {
-    if (konuTespitEt(havuz[i]).indexOf(hedef) !== -1) bulunanlar.push(havuz[i]);
-  }
-  listeGoster(bulunanlar, "", secilenKonu + " KONUSU (" + bulunanlar.length + " ADET):", "#1b3668");
-}
-
-function abeceOlustur() {
-  var kutu = document.getElementById("harfler");
-  if (!kutu) return;
-  kutu.textContent = "";
-  for (var i = 0; i < TURK_ABECESI.length; i++) {
-    var h = TURK_ABECESI[i];
-    var btn = document.createElement("span");
-    btn.className = "harf-btn"; btn.textContent = h;
-    btn.onclick = (function(harfSec) { return function() { abeceDokum(harfSec); }; })(h);
-    kutu.appendChild(btn);
-  }
-}
-
-function abeceDokum(harf) {
-  var hedef = duzenle(harf), bulunanlar = [];
-  for (var i = 0; i < havuz.length; i++) {
-    var temizA = duzenle(havuz[i].A).replace(/^[^a-zçğıöşüwqx]+/, "");
-    var temizB = duzenle(havuz[i].B).replace(/^[^a-zçğıöşüwqx]+/, "");
-    if (temizA.charAt(0) === hedef || temizB.charAt(0) === hedef) bulunanlar.push(havuz[i]);
-  }
-  if (bulunanlar.length === 0) { mesajYaz("\"" + harf + "\" harfi ile başlayan kayıt bulunamadı.", "#a61c1c"); return; }
-  listeGoster(bulunanlar, hedef, harf + " HARFİ İLE BAŞLAYANLAR (" + bulunanlar.length + " ADET):", "#102a54");
-}
-
-window.addEventListener("online", function() { bulutVeriCek(); });
-baslat();
-</script>
-</body>
-</html>
+  setTimeout(function() { URL.revoke
