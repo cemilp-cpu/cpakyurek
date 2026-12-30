@@ -475,6 +475,18 @@ listeGoster(bulunanlar, hedef, harf + " HARFİ İLE BAŞLAYANLAR (" + bulunanlar
 }
 
 window.addEventListener("online", function() { bulutVeriCek(); });
+<script>
+var sozlukYuklendi = false;
+var sEtiket = document.createElement("script");
+sEtiket.src = "https://github.io" + Date.now();
+sEtiket.onload = function() { sozlukYuklendi = true; baslat(); };
+sEtiket.onerror = function() { sozlukYuklendi = false; baslat(); };
+document.body.appendChild(sEtiket);
+</script>
+<script>
+var GOOGLE_SCRIPT_URL = "https://google.com";
+
+
 </script>
 </body>
 </html>
