@@ -1,3 +1,6 @@
+const baslangicGezen = 56;
+const baslangicArama = 93;
+
 const sozluk = [
 {"A":"://GOOGLE.COM","B":"GEMİNİYE BAĞLAN"},
 {"A":"A BİT İNCOMPLETE","B":"BİR AZ EKSİK"},
